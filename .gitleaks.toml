@@ -1,0 +1,83 @@
+title = "hangar6"
+
+[extend]
+useDefault = true
+
+# Real infrastructure must never be committed: only example.com hosts and
+# 192.0.2.0/24 addresses are allowed in code, tests and fixtures.
+# Documentation (docs/qa, openspec, architecture.md, README.md) is exempt from this one rule
+# because it may quote other documentation ranges to describe test cases; the default
+# secret rules still cover it. Paths are matched as scanned, so they are not anchored to one root.
+[[rules]]
+id = "non-documentation-ipv4"
+description = "IPv4 address outside 192.0.2.0/24"
+regex = '''(?i:version["']?\s*[:=]\s*["']?v?)?\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b'''
+keywords = ["."]
+
+# Version strings such as "version": "10.20.30.40" are not addresses. The rule's match then starts with the
+# word "version"; a second, real address on the same line is matched on its own and still flagged.
+[[rules.allowlists]]
+regexTarget = "match"
+regexes = [
+  '''(?i)^version["']?\s*[:=]\s*["']?v?(?:\d{1,3}\.){3}\d{1,3}$'''
+]
+
+[[rules.allowlists]]
+regexes = [
+  '''\b192\.0\.2\.\d{1,3}\b''',
+  '''\b127\.0\.0\.1\b''',
+  '''\b0\.0\.0\.0\b'''
+]
+paths = [
+  '''(^|/)docs/design/''',
+  '''(^|/)docs/qa/''',
+  '''(^|/)openspec/''',
+  '''(^|/)architecture\.md$''',
+  '''(^|/)README\.md$'''
+]
+
+# IPv6: only the documentation range 2001:db8::/32 (and ::1) may appear in code, tests and fixtures.
+[[rules]]
+id = "non-documentation-ipv6"
+description = "IPv6 address outside 2001:db8::/32"
+regex = '''(?i)(?:\b(?:[0-9a-f]{1,4}:){7}[0-9a-f]{1,4}\b|\b(?:[0-9a-f]{1,4}:){1,7}:(?:[0-9a-f]{1,4}\b)?|(?:^|[^:\w]):{2}[0-9a-f]{1,4}\b)'''
+keywords = [":"]
+
+[[rules.allowlists]]
+regexes = [
+  '''(?i)^[^0-9a-f:]?2001:0*db8:''',
+  '''(?i)^[^0-9a-f:]?::1$'''
+]
+paths = [
+  '''(^|/)docs/qa/''',
+  '''(^|/)openspec/''',
+  '''(^|/)architecture\.md$''',
+  '''(^|/)README\.md$'''
+]
+
+# Host names in address/host fields must be example.com or a subdomain of it.
+[[rules]]
+id = "non-example-hostname"
+description = "host name field outside example.com"
+regex = '''(?i)\b(?:address|host|hostname)["']?\s*[:=]\s*["']((?:[a-z0-9-]+\.)+[a-z]{2,})["']'''
+secretGroup = 1
+keywords = ["address", "host"]
+
+[[rules.allowlists]]
+regexes = [
+  '''(?i)(^|\.)example\.com$'''
+]
+paths = [
+  '''(^|/)docs/qa/''',
+  '''(^|/)openspec/''',
+  '''(^|/)architecture\.md$''',
+  '''(^|/)README\.md$'''
+]
+
+[allowlist]
+paths = [
+  '''package-lock\.json''',
+  '''node_modules/''',
+  '''out/''',
+  '''dist/'''
+]

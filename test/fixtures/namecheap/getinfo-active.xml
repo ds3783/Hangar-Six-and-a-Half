@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- unverified, not a real response: hand-built; the shape of the certificate elements follows github.com/xiefulaithu/go-namecheap (ssl.go) and is not checked against Namecheap (open item U2). the certificate placeholders below are replaced by tests with generated test certificates -->
+<ApiResponse Status="OK" xmlns="http://api.namecheap.com/xml.response">
+  <Errors />
+  <CommandResponse Type="namecheap.ssl.getInfo">
+    <SSLGetInfoResult ID="2000002" Status="ACTIVE" StatusDescription="Issued">
+      <CertificateDetails>
+        <Certificates CertificateReturned="true" ReturnType="INDIVIDUAL">
+          <Certificate><![CDATA[{{CERT}}]]></Certificate>
+          <CaCertificates>
+            <Certificate Type="INTERMEDIATE">
+              <Certificate><![CDATA[{{CA1}}]]></Certificate>
+            </Certificate>
+            <Certificate Type="INTERMEDIATE">
+              <Certificate><![CDATA[{{CA2}}]]></Certificate>
+            </Certificate>
+          </CaCertificates>
+        </Certificates>
+      </CertificateDetails>
+    </SSLGetInfoResult>
+  </CommandResponse>
+</ApiResponse>

@@ -1,0 +1,5 @@
+## 1. Move
+- [x] 1.1 Move the host management UI into the Deployment targets tab as a "Hosts" section: the component and its main-process call helper move to `src/shared/ui/`, add the rule that tool UI and `src/shared/ui` must not import `src/renderer` (lint and import-boundary test, new rules only), fix renderer imports; add the optional status callback from the page host to the tool page; keep all texts, accessible names and behavior; change the empty-state hint text
+- [x] 1.2 Settings keeps Secrets and Security only; default tab Secrets; update every place that opens Settings on the Hosts tab (including the fallback when no tool exists)
+- [x] 1.3 Keep the deployment list in sync with host add, edit and remove without losing unsaved deployment edits (tests: add, edit, remove while a draft has edits)
+- [x] 1.4 Update `README.md` and `architecture.md` where they describe Settings > Hosts; Update tests tied to the location, add the new capture scenario state, refresh screenshots; run lint, typecheck, tests, build, smoke, scan

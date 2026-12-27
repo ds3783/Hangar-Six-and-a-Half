@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- unverified, not a real response: hand-built; ReplacedBy as an attribute is an assumption (open item U4) -->
+<ApiResponse Status="OK" xmlns="http://api.namecheap.com/xml.response">
+  <Errors />
+  <CommandResponse Type="namecheap.ssl.getInfo">
+    <SSLGetInfoResult ID="1000001" Status="ACTIVE" StatusDescription="Replaced" ReplacedBy="2000002" />
+  </CommandResponse>
+</ApiResponse>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- unverified, not a real response: hand-built; no CNAME values available -->
+<ApiResponse Status="OK" xmlns="http://api.namecheap.com/xml.response">
+  <Errors />
+  <CommandResponse Type="namecheap.ssl.reissue">
+    <SSLReissueResult ID="2000002" IsSuccess="true">
+      <DNSDCValidation ValueAvailable="false" />
+    </SSLReissueResult>
+  </CommandResponse>
+</ApiResponse>

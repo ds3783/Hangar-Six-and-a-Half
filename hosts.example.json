@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "hosts": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "name": "web-1",
+      "address": "192.0.2.10",
+      "port": 22,
+      "user": "deploy",
+      "auth": { "type": "key", "keyPath": "/home/example/.ssh/id_ed25519" },
+      "hostKeyFingerprint": "",
+      "tags": ["web"]
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "name": "proxy-1",
+      "address": "proxy.example.com",
+      "port": 22,
+      "user": "deploy",
+      "auth": { "type": "password" },
+      "hostKeyFingerprint": "",
+      "jumpHostId": "00000000-0000-4000-8000-000000000001",
+      "tags": []
+    }
+  ]
+}

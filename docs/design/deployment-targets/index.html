@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Deployment targets design</title><link rel="stylesheet" href="../tokens.css"><style>body{margin:0;padding:24px;background:var(--bg);color:var(--text);font:14px/24px var(--font-sans)}a{color:var(--primary-text)}img{width:120px;border-radius:24px}</style></head><body>
+<h1>Deployment targets design</h1>
+<h3>5. Host list</h3>
+<ul>
+<li>Every deployment state: <a href="Main.html">light</a> · <a href="MainDark.html">dark</a></li>
+<li>No hosts yet: <a href="Empty.html">light</a> · <a href="EmptyDark.html">dark</a></li>
+<li>Read failure: <a href="ReadFailure.html">light</a> · <a href="ReadFailureDark.html">dark</a></li>
+<li>Loading: <a href="Loading.html">light</a> · <a href="LoadingDark.html">dark</a></li>
+</ul>
+<h3>5. Add and edit a host (sub-page)</h3>
+<ul>
+<li>Edit host in the window: the page scrolls, Cancel and Save host stay: <a href="EditHost.html">light</a> · <a href="EditHostDark.html">dark</a></li>
+<li>Edit host: full length, all four services: <a href="EditHostFull.html">light</a> · <a href="EditHostFullDark.html">dark</a></li>
+<li>Add host: field errors, deployment off: <a href="AddHost.html">light</a> · <a href="AddHostDark.html">dark</a></li>
+<li>Edit host: saved with warnings, password stored: <a href="Warnings.html">light</a> · <a href="WarningsDark.html">dark</a></li>
+</ul>
+<h3>5. Command confirmation (popup)</h3>
+<ul>
+<li>Needs confirmation: <a href="Confirm.html">light</a> · <a href="ConfirmDark.html">dark</a></li>
+<li>Already confirmed: <a href="Confirmed.html">light</a> · <a href="ConfirmedDark.html">dark</a></li>
+</ul>
+<h3>Dialogs kept: remove a host</h3>
+<ul>
+<li>Remove: <a href="Remove.html">light</a> · <a href="RemoveDark.html">dark</a></li>
+<li>Refused: <a href="RemoveRefused.html">light</a> · <a href="RemoveRefusedDark.html">dark</a></li>
+</ul>
+<h3>Dialogs kept: host key</h3>
+<ul>
+<li>Contacting the host: <a href="HostKeyProbing.html">light</a> · <a href="HostKeyProbingDark.html">dark</a></li>
+<li>First time: <a href="HostKeyFirst.html">light</a> · <a href="HostKeyFirstDark.html">dark</a></li>
+<li>Changed: <a href="HostKeyChanged.html">light</a> · <a href="HostKeyChangedDark.html">dark</a></li>
+<li>Could not be read: <a href="HostKeyFailed.html">light</a> · <a href="HostKeyFailedDark.html">dark</a></li>
+<li>Confirmed: status bar: <a href="HostKeyConfirmed.html">light</a> · <a href="HostKeyConfirmedDark.html">dark</a></li>
+</ul>
+<h2>Behaviour</h2>
+<p>Sub-page, not dialog: a host with four services is much taller than the window. Cancel and Save host stay at the bottom while the page scrolls.<br><br>One Save stores the connection and the deployment settings together.</p>
+<p>When the confirmation popup appears:<br>1. After Save host, if the host is deployed to, has no warning and what will run changed.<br>2. If the host key is not verified, the Host key dialog comes first; the popup follows when it closes.<br>3. From &quot;Review commands&quot; or &quot;View commands&quot; in the list.<br><br>A host with warnings cannot be confirmed; the list shows &quot;Needs correction&quot;.</p>
+</body></html>

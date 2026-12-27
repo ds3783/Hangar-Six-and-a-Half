@@ -1,0 +1,704 @@
+test/auth-channels.test.ts	auth channels a throttled unlock reports the remaining seconds as a field	passed
+test/auth-channels.test.ts	auth channels reset needs the exact phrase	passed
+test/auth-channels.test.ts	auth channels setup, unlock errors, lock, change password and the timeout work through the channels	passed
+test/auth-channels.test.ts	auth channels status reports secretsExist when an unreadable or non-empty secrets file is there	passed
+test/auth-channels.test.ts	auth channels status reports the state and whether secrets exist for the erase warning (no password yet)	passed
+test/auth-channels.test.ts	auth channels the password never comes back in a response or error	passed
+test/auth-channels.test.ts	events while locked only core:auth:* events are sent while locked; all are sent when unlocked	passed
+test/auth-channels.test.ts	lock guard once unlocked the same channels work	passed
+test/auth-channels.test.ts	lock guard state LOCKED: every runtime channel outside the four returns LOCKED and its handler is not called	passed
+test/auth-channels.test.ts	lock guard state NO_PASSWORD: every runtime channel outside the four returns LOCKED and its handler is not called	passed
+test/auth-channels.test.ts	lock guard the set of channels with access "always" is exactly the four named in the spec	passed
+test/auth-channels.test.ts	lock guard unknown channels stay UNKNOWN_CHANNEL, also while locked	passed
+test/auth.test.ts	binding of secrets to the password NFC: set in decomposed form, unlock in composed form	passed
+test/auth.test.ts	binding of secrets to the password a ciphertext copied under another name cannot be read	passed
+test/auth.test.ts	binding of secrets to the password a forged wrappedDek made from another password unlocks but yields no old secret	passed
+test/auth.test.ts	binding of secrets to the password deleting auth.json and setting a new password leaves no previous secret retrievable	passed
+test/auth.test.ts	binding of secrets to the password low-cost parameters still verify the password correctly; stored parameters are used on unlock	passed
+test/auth.test.ts	binding of secrets to the password no plaintext on disk: neither password nor secret value, even after undoing the safeStorage layer	passed
+test/auth.test.ts	binding of secrets to the password wrong password: unlock fails, secrets stay unreadable	passed
+test/auth.test.ts	change password a wrong old password is rejected, counts as a failure and changes nothing	passed
+test/auth.test.ts	change password an invalid new password is rejected without counting a failure	passed
+test/auth.test.ts	change password needs the unlocked state	passed
+test/auth.test.ts	change password re-wraps the same key: new password unlocks, old does not, secrets stay readable	passed
+test/auth.test.ts	change password uses a new salt and does not keep the live key zeroed	passed
+test/auth.test.ts	corrupt auth.json absurd scrypt cost: state LOCKED with an error; unlock and setup fail; reset works; file untouched until then	passed
+test/auth.test.ts	corrupt auth.json missing wrappedDek: state LOCKED with an error; unlock and setup fail; reset works; file untouched until then	passed
+test/auth.test.ts	corrupt auth.json truncated JSON: state LOCKED with an error; unlock and setup fail; reset works; file untouched until then	passed
+test/auth.test.ts	corrupt auth.json unknown version: state LOCKED with an error; unlock and setup fail; reset works; file untouched until then	passed
+test/auth.test.ts	locking, holds and idle a hold that is older than 2 h when the app locks wipes at once	passed
+test/auth.test.ts	locking, holds and idle a second holder cannot read through the first holder's hold	passed
+test/auth.test.ts	locking, holds and idle hold limit: still readable one millisecond before 2 h, wiped at 2 h, counted from the earliest hold	passed
+test/auth.test.ts	locking, holds and idle hold: the holder keeps reading while locked, others get LOCKED, release wipes the key	passed
+test/auth.test.ts	locking, holds and idle idle time above the timeout locks; below does not; the timeout is configurable within 1-60	passed
+test/auth.test.ts	locking, holds and idle lock closes the gate and wipes the key; unlock reopens	passed
+test/auth.test.ts	locking, holds and idle no new hold can start while locked	passed
+test/auth.test.ts	locking, holds and idle release is idempotent	passed
+test/auth.test.ts	locking, holds and idle setting the timeout needs the unlocked state	passed
+test/auth.test.ts	locking, holds and idle timeout outside 1-60, fractions and non-numbers are rejected and the old value is kept	passed
+test/auth.test.ts	reset RESET erases all secrets and auth.json and returns to NO_PASSWORD; hosts file untouched	passed
+test/auth.test.ts	reset any other phrase erases nothing: lowercase, padded, empty, non-string	passed
+test/auth.test.ts	reset is not available while unlocked	passed
+test/auth.test.ts	reset wipes a key that a hold was keeping alive	passed
+test/auth.test.ts	reset works during a lockout, sets the failure count to zero and needs no password	passed
+test/auth.test.ts	review fixes P1-P4 P1: a wrong password is no longer masked after the call, a registered stored secret of the same value still is	passed
+test/auth.test.ts	review fixes P1-P4 P1: an error thrown while the call runs is already masked when it leaves	passed
+test/auth.test.ts	review fixes P1-P4 P1: the redactor counts registrations	passed
+test/auth.test.ts	review fixes P1-P4 P2: a slow status read cannot overwrite the state of an unlock that finished meanwhile	passed
+test/auth.test.ts	review fixes P1-P4 P2: the same for setup: a stalled status read does not turn a finished setup back into NO_PASSWORD	passed
+test/auth.test.ts	review fixes P1-P4 P3: a hold that is 2 h old is dropped by the periodic check even while unlocked	passed
+test/auth.test.ts	review fixes P1-P4 P4: a stored wait longer than 300 s is treated as 300 s	passed
+test/auth.test.ts	setup and password rules a 6-character password is registered with the redactor while the call runs	passed
+test/auth.test.ts	setup and password rules a non-string password is rejected	passed
+test/auth.test.ts	setup and password rules a password of 40 characters stored before the 6 to 20 rule still unlocks and can be changed	passed
+test/auth.test.ts	setup and password rules counts code points after NFC: 5 and 21 rejected, 6 and 20 accepted, emoji count once	passed
+test/auth.test.ts	setup and password rules erases secrets that exist when the first password is set	passed
+test/auth.test.ts	setup and password rules setup after a password exists is rejected and changes nothing	passed
+test/auth.test.ts	setup and password rules starts in NO_PASSWORD, then UNLOCKED after setup, with auth.json written	passed
+test/auth.test.ts	setup and password rules the limit applies to setup and to the new password of a change, not to the current password	passed
+test/auth.test.ts	the password never leaks appears in no file and in no error message after setup, failed and successful unlock, and change	passed
+test/auth.test.ts	throttling concurrent wrong attempts are counted one by one	passed
+test/auth.test.ts	throttling delay table	passed
+test/auth.test.ts	throttling failures 1-3 need no wait; the 4th and later are rejected before the KDF until the delay has passed	passed
+test/auth.test.ts	throttling reaches the 300 s cap	passed
+test/auth.test.ts	throttling rejected attempts during a lockout do not increase the counter	passed
+test/auth.test.ts	throttling the lockout survives a restart	passed
+test/auth.test.ts	throttling unlock and change-password share one counter	passed
+test/cert/cloudflare.test.ts	Cloudflare client HTTP 429 is a retryable error; the message has no token	passed
+test/cert/cloudflare.test.ts	Cloudflare client a non-JSON answer is a parse error; a network failure is retryable and has no token	passed
+test/cert/cloudflare.test.ts	Cloudflare client create: CNAME, proxied=false, ttl 60, the target exactly as given	passed
+test/cert/cloudflare.test.ts	Cloudflare client delete: by the stored id	passed
+test/cert/cloudflare.test.ts	Cloudflare client find: exact-name CNAME query with a Bearer token in the configured zone	passed
+test/cert/cloudflare.test.ts	Cloudflare client find: none → undefined	passed
+test/cert/cloudflare.test.ts	Cloudflare client sameContent ignores case and a trailing dot	passed
+test/cert/cloudflare.test.ts	Cloudflare client success:false maps to a typed error with Cloudflare's code and message (bad token, unknown zone)	passed
+test/cert/cloudflare.test.ts	Cloudflare client the token is handed to the redactor	passed
+test/cert/cloudflare.test.ts	fullRecordName appends the zone to a relative name, keeps a full name, removes a trailing dot, ignores case	passed
+test/cert/config.test.ts	C5: configuration during a run the wildcard name, zone name, zone id and certificate id keep their stored values; targets and commands may change	passed
+test/cert/config.test.ts	R2: stale form a save that carries another certificate id than the stored one is refused and changes nothing	passed
+test/cert/config.test.ts	confirmation an invalid configuration is refused with the field messages and nothing is written	passed
+test/cert/config.test.ts	confirmation any change of the text changes the digest	passed
+test/cert/config.test.ts	confirmation confirm stores the digest; a stale digest is refused; editing a host drops its confirmation, others keep theirs	passed
+test/cert/config.test.ts	confirmation removing a target removes its confirmation	passed
+test/cert/config.test.ts	confirmation save keeps the pending certificate id the workflow set	passed
+test/cert/config.test.ts	confirmation the confirmed text contains every path and command	passed
+test/cert/config.test.ts	validation a complete configuration has no errors	passed
+test/cert/config.test.ts	validation a relative path is rejected	passed
+test/cert/config.test.ts	validation a service needs reload and status commands; a TLS endpoint needs a valid port	passed
+test/cert/config.test.ts	validation offers defaults per service kind, with a pre-check only for nginx	passed
+test/cert/config.test.ts	validation same path for key and certificate, control characters, bad mode and account names are rejected	passed
+test/cert/config.test.ts	validation wildcard name, zone, client address and URLs are checked	passed
+test/cert/csr.test.ts	C7: intermediates are put in order a chain whose intermediates arrive in the wrong order verifies, and the full chain is stored in order	passed
+test/cert/csr.test.ts	C7: intermediates are put in order intermediates that do not link are still refused	passed
+test/cert/csr.test.ts	certificate verification a certificate without the bare domain passes with a warning	passed
+test/cert/csr.test.ts	certificate verification a missing intermediate (leaf directly checked against roots) fails when the root did not sign the leaf	passed
+test/cert/csr.test.ts	certificate verification accepts a matching, valid certificate whose chain ends below a trusted root; fullchain = leaf + intermediates, without the root	passed
+test/cert/csr.test.ts	certificate verification accepts when the last certificate of the chain is itself in the root list (root included in the chain)	passed
+test/cert/csr.test.ts	certificate verification accepts when the last intermediate is itself a listed root	passed
+test/cert/csr.test.ts	certificate verification garbage input is a verification error, not a crash	passed
+test/cert/csr.test.ts	certificate verification rejects a certificate for another key	passed
+test/cert/csr.test.ts	certificate verification rejects a certificate without the wildcard name (only the bare domain, or another name)	passed
+test/cert/csr.test.ts	certificate verification rejects a chain that ends in a root which is not in the trust list	passed
+test/cert/csr.test.ts	certificate verification rejects a chain whose issuer name does not match the next certificate	passed
+test/cert/csr.test.ts	certificate verification rejects a chain whose signature does not verify against the next certificate, although the names match	passed
+test/cert/csr.test.ts	certificate verification rejects an expired certificate and one that is not yet valid	passed
+test/cert/csr.test.ts	certificate verification uses the runtime root list by default (a test CA is not in it)	passed
+test/cert/csr.test.ts	certificate verification validity is judged at the injected time	passed
+test/cert/csr.test.ts	key and CSR RSA 2048 key, CSR with the wildcard as common name, signed by that key; the key is not in the CSR	passed
+test/cert/csr.test.ts	wildcard name must start with "*." and be a valid domain; checked before anything is generated	passed
+test/cert/index.test.ts	cert tool wiring C10: the real Namecheap client gets a log sink and writes command, certificate id and outcome only	passed
+test/cert/index.test.ts	cert tool wiring C5: saving the form during a run does not change the ids and names; C10: the Namecheap client log is wired	passed
+test/cert/index.test.ts	cert tool wiring R2: setConfig with a stale certificate id answers STALE_CONFIG	passed
+test/cert/index.test.ts	cert tool wiring declares the two secret slots and registers every action of the design	passed
+test/cert/index.test.ts	cert tool wiring getConfig masks the secrets (set / last four only) and shows the text to confirm per host	passed
+test/cert/index.test.ts	cert tool wiring onAppStart reads no secret and notifies from meta.json alone	passed
+test/cert/index.test.ts	cert tool wiring ruling 3: a stored secret that Namecheap echoes URL-encoded is redacted in the stored run	passed
+test/cert/index.test.ts	cert tool wiring setConfig rejects an invalid configuration with the field messages; confirmHostCommands needs the current digest	passed
+test/cert/index.test.ts	cert tool wiring the chain check is gone: no precheckChain channel is registered and the function does not exist	passed
+test/cert/index.test.ts	cert tool wiring the removal guard refuses a target host only while a run is not finished	passed
+test/cert/namecheap.test.ts	Namecheap client HTTP errors and network errors are typed and do not echo the request	passed
+test/cert/namecheap.test.ts	Namecheap client editDCVMethod sends CNAME_CSR_HASH	passed
+test/cert/namecheap.test.ts	Namecheap client getInfo sends Returncertificate and Returntype only when the certificate is wanted	passed
+test/cert/namecheap.test.ts	Namecheap client sends a POST form with the global parameters; the key is not in the URL; only command, id and outcome are logged	passed
+test/cert/namecheap.test.ts	Namecheap client the API key is handed to the redactor on every call	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) an error response maps to a typed error with the Namecheap number and text	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) editDCVMethod returns host name and target again	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) getInfo: pending, replaced, and issued with certificates	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) reissue without CNAME values fails visibly	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) reissue: new id, host name and target exactly as returned	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: editDCV Target missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: editDCV result element missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: empty document missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: getInfo CaCertificates missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: getInfo CertificateDetails missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: getInfo Certificates missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: getInfo Status missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: getInfo certificate text is not a certificate missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: getInfo result element missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: not XML missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: reissue CommandResponse missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: reissue DNSDCValidation missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: reissue HostName missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: reissue ID missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: reissue SSLReissueResult missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: reissue Status missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: reissue Target missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: reissue ValueAvailable missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: reissue empty HostName missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	Namecheap parsers (fixtures: unverified, not a real response) strict: reissue wrong command missing → explicit error, no default	passed
+test/cert/namecheap.test.ts	fixtures are marked as not real responses every hand-built fixture says "unverified, not a real response"	passed
+test/cert/reminder.test.ts	expiry reminder 29 days notifies once per day, also after a restart; the next local day notifies again	passed
+test/cert/reminder.test.ts	expiry reminder 31 days left is silent and the tray stays normal	passed
+test/cert/reminder.test.ts	expiry reminder C11: less than 24 hours left says "expires today", not "expired"; after notAfter it says expired	passed
+test/cert/reminder.test.ts	expiry reminder a day boundary at local midnight counts as a new day	passed
+test/cert/reminder.test.ts	expiry reminder an expired certificate is labelled as expired	passed
+test/cert/reminder.test.ts	expiry reminder counts whole days	passed
+test/cert/reminder.test.ts	expiry reminder exactly 30 days notifies and sets the tray warning	passed
+test/cert/reminder.test.ts	expiry reminder no certificate: nothing is shown	passed
+test/cert/reminder.test.ts	expiry reminder works while locked: a cipher that refuses every call is never used	passed
+test/cert/ssh-file.test.ts	C6: TLS check retries a wrong fingerprint all the way is reported as a mismatch	passed
+test/cert/ssh-file.test.ts	C6: TLS check retries an old certificate still served for a while is retried too	passed
+test/cert/ssh-file.test.ts	C6: TLS check retries gives up after about 15 seconds of pauses, then restores the files	passed
+test/cert/ssh-file.test.ts	C6: TLS check retries retries while the service is not listening yet and passes once it serves the new certificate	passed
+test/cert/ssh-file.test.ts	TLS check a failing handshake is a failure, not a pass	passed
+test/cert/ssh-file.test.ts	TLS check jump host: no handshake is attempted and the result says "TLS not checked"	passed
+test/cert/ssh-file.test.ts	TLS check matching fingerprint: verified	passed
+test/cert/ssh-file.test.ts	TLS check wrong served fingerprint: host failed, files restored	passed
+test/cert/ssh-file.test.ts	backup modes the key backup is always 0600, even when the original key is 0640; the certificate backup keeps its original mode	passed
+test/cert/ssh-file.test.ts	files applies owner and group to the temporary files before the swap	passed
+test/cert/ssh-file.test.ts	files chown failure: host fails before anything is replaced	passed
+test/cert/ssh-file.test.ts	files first deployment: nothing to back up; a failure removes the new files and sends no reload	passed
+test/cert/ssh-file.test.ts	files key upload fails: temp files removed, neither target touched	passed
+test/cert/ssh-file.test.ts	files paths with a single quote are escaped	passed
+test/cert/ssh-file.test.ts	files replaces both files with the right modes and leaves backups; temp files are gone	passed
+test/cert/ssh-file.test.ts	files second rename fails: the first target is restored, both old files are in place	passed
+test/cert/ssh-file.test.ts	files uploads next to the targets with their final mode, and uses a configured key mode	passed
+test/cert/ssh-file.test.ts	services a host without services only receives the files and runs no service command	passed
+test/cert/ssh-file.test.ts	services a later service failing restores the files and re-runs the reload of the earlier service	passed
+test/cert/ssh-file.test.ts	services only configured services are touched: no shadowsocks command for a host with nginx only	passed
+test/cert/ssh-file.test.ts	services pre-check failure restores the old files and sends no reload	passed
+test/cert/ssh-file.test.ts	services service down after reload: files restored and the reload is run again	passed
+test/cert/store.test.ts	store C12: keeps the version that was effective before, not a version stored by an abandoned run	passed
+test/cert/store.test.ts	store a locked cipher is rethrown as it is, not reported as an unreadable key	passed
+test/cert/store.test.ts	store a saved version is not current until setCurrent	passed
+test/cert/store.test.ts	store keeps the current and previous versions on prune and deletes older ones	passed
+test/cert/store.test.ts	store metadata stays readable with a cipher that cannot decrypt; the key then fails with KEY_UNREADABLE	passed
+test/cert/store.test.ts	store never overwrites a version, even when two are saved in the same second	passed
+test/cert/store.test.ts	store prune does nothing without a current version	passed
+test/cert/store.test.ts	store records the deployment result per host in meta.json	passed
+test/cert/store.test.ts	store run keys are encrypted, bound to the run id, and removable	passed
+test/cert/store.test.ts	store writes a version with cert, fullchain, encrypted key (mode 0600) and meta; the key is never plaintext	passed
+test/cert/ui-types.test.ts	ui types mirror the main-process types	passed
+test/cert/workflow.test.ts	C10: the Namecheap client log lines reach the run log command, certificate id and outcome are logged; the run log holds no key	passed
+test/cert/workflow.test.ts	C1: serialized entry points C8: the hold is taken before the run or any state is stored	passed
+test/cert/workflow.test.ts	C1: serialized entry points abandon racing a resume: one wins, the run ends consistent and nothing runs afterwards	passed
+test/cert/workflow.test.ts	C1: serialized entry points three simultaneous startRun calls on one workflow still send one reissue	passed
+test/cert/workflow.test.ts	C1: serialized entry points two simultaneous resume calls, or a resume and a retryStep, run one execution	passed
+test/cert/workflow.test.ts	C1: serialized entry points two simultaneous retryStep calls send one reissue	passed
+test/cert/workflow.test.ts	C1: serialized entry points two simultaneous sendReissue calls send one request	passed
+test/cert/workflow.test.ts	C1: serialized entry points two simultaneous startRun calls create one run and send one reissue	passed
+test/cert/workflow.test.ts	C2: pending certificate id a new run after an abandoned accepted reissue reissues the pending id and says so	passed
+test/cert/workflow.test.ts	C2: pending certificate id a run without a pending id uses the current id	passed
+test/cert/workflow.test.ts	C2: pending certificate id resuming a run whose id is missing in the configuration writes it again	passed
+test/cert/workflow.test.ts	C3: the record is there before polling a failed rewrite after re-trigger is repaired by the next attempt, which creates the record first	passed
+test/cert/workflow.test.ts	C3: the record is there before polling polling never starts without a record id	passed
+test/cert/workflow.test.ts	C4: an expired polling window is replaced R1: a resume 40 minutes into the window sends one query right away, not one per missed time point	passed
+test/cert/workflow.test.ts	C4: an expired polling window is replaced a window that is still open continues where it was	passed
+test/cert/workflow.test.ts	C4: an expired polling window is replaced after a long stop a resume opens a new window and polls follow the schedule, no burst	passed
+test/cert/workflow.test.ts	C4: an expired polling window is replaced crD2: the window is anchored at the first poll and stored; a kill right after DCV_WRITTEN and a resume 10 minutes later polls until P+3600 s	passed
+test/cert/workflow.test.ts	C9: abandon removes a record created just before a crash a failing lookup is a warning that retryCleanup can repeat	passed
+test/cert/workflow.test.ts	C9: abandon removes a record created just before a crash finds the record by name and deletes it when the content is the one this run wrote	passed
+test/cert/workflow.test.ts	C9: abandon removes a record created just before a crash leaves a record with other content alone	passed
+test/cert/workflow.test.ts	abandon a finished run cannot be abandoned	passed
+test/cert/workflow.test.ts	abandon abandon is offered in every non-terminal state and removes the run key	passed
+test/cert/workflow.test.ts	abandon abandon stops a poll that is waiting	passed
+test/cert/workflow.test.ts	crC1 / crC2: redaction of stored error text crC1: PEM blocks and URL credentials also use the exact marker	passed
+test/cert/workflow.test.ts	crC1 / crC2: redaction of stored error text crC1: a credential echoed by Namecheap is shown as exactly [REDACTED], in the view, the run file and the log	passed
+test/cert/workflow.test.ts	crC1 / crC2: redaction of stored error text crC2: base64 key material without BEGIN/END lines (64 or more characters) is replaced	passed
+test/cert/workflow.test.ts	crC1 / crC2: redaction of stored error text ruling 2: after a poll timeout the poll step shows waiting, not failed; the two actions stay available	passed
+test/cert/workflow.test.ts	crD3: notice after a password reset a run started after a reset says that the old keys are unreadable, in the response and in the stored run; a normal run says nothing	passed
+test/cert/workflow.test.ts	deployment a host reached through a jump host reports "TLS not checked" and no handshake is attempted	passed
+test/cert/workflow.test.ts	deployment a host whose commands changed after confirmation is not touched	passed
+test/cert/workflow.test.ts	deployment a verified host is not redeployed by a plain retry, but can be forced	passed
+test/cert/workflow.test.ts	deployment an unconfirmed host is not touched (no connection); the confirmed host is; confirming then retrying that host finishes	passed
+test/cert/workflow.test.ts	deployment one failing host leaves the run in DEPLOYING with the old version still current; the other host is verified; retry fixes it	passed
+test/cert/workflow.test.ts	deployment the deployed key is the one generated for the run and the fullchain has no root	passed
+test/cert/workflow.test.ts	download and validation a certificate for another key is refused: nothing stored as current, the step can be retried	passed
+test/cert/workflow.test.ts	download and validation a chain that ends in an untrusted root is refused	passed
+test/cert/workflow.test.ts	download and validation stores the warning when the bare domain is missing	passed
+test/cert/workflow.test.ts	full run a second run cannot start while one is not DONE or ABANDONED	passed
+test/cert/workflow.test.ts	full run goes from start to DONE with two hosts, one reissue, CNAME created and removed, new version current	passed
+test/cert/workflow.test.ts	full run polls at 0..300 s every 30 s, then every 2 minutes, with a last attempt at exactly 60:00	passed
+test/cert/workflow.test.ts	full run refuses to start without a target, with a missing host, or without the secrets	passed
+test/cert/workflow.test.ts	kill and resume a kill at after-reissue-call resumes to DONE with exactly one reissue request and no CNAME left	passed
+test/cert/workflow.test.ts	kill and resume a kill at deploy:h2 resumes to DONE with exactly one reissue request and no CNAME left	passed
+test/cert/workflow.test.ts	kill and resume a kill at state:CSR_GENERATED resumes to DONE with exactly one reissue request and no CNAME left	passed
+test/cert/workflow.test.ts	kill and resume a kill at state:DCV_CLEANED resumes to DONE with exactly one reissue request and no CNAME left	passed
+test/cert/workflow.test.ts	kill and resume a kill at state:DCV_WRITTEN resumes to DONE with exactly one reissue request and no CNAME left	passed
+test/cert/workflow.test.ts	kill and resume a kill at state:DOWNLOADED resumes to DONE with exactly one reissue request and no CNAME left	passed
+test/cert/workflow.test.ts	kill and resume a kill at state:ISSUED resumes to DONE with exactly one reissue request and no CNAME left	passed
+test/cert/workflow.test.ts	kill and resume a kill at state:REISSUE_REQUESTED resumes to DONE with exactly one reissue request and no CNAME left	passed
+test/cert/workflow.test.ts	kill and resume abandon is possible from the undetermined state and keeps the pending id rule	passed
+test/cert/workflow.test.ts	kill and resume resume from REISSUE_SENDING adopts the new id found through ReplacedBy and asks for the CNAME values again	passed
+test/cert/workflow.test.ts	kill and resume resume from REISSUE_SENDING without ReplacedBy never resends: it waits with the two choices; sendReissue then sends once more	passed
+test/cert/workflow.test.ts	logs a full run writes no API key, token, PEM block or credentialed URL to the logs or the run files	passed
+test/cert/workflow.test.ts	password reset an in-progress run cannot be resumed with a new data key: only abandon; a new run then completes	passed
+test/cert/workflow.test.ts	password reset the metadata of the current version still works with a new key, but its key cannot be read	passed
+test/cert/workflow.test.ts	polling "keep waiting" polls for another 60 minutes with the same rhythm; issuance in the second window completes	passed
+test/cert/workflow.test.ts	polling a failed poll (network) does not end the wait	passed
+test/cert/workflow.test.ts	polling an unexpected status stops polling and shows the raw status and description	passed
+test/cert/workflow.test.ts	polling crD1: when the HostName also changes a new record is created and the reused one stays	passed
+test/cert/workflow.test.ts	polling re-trigger with a changed target deletes the record this run created, writes the new one and stores its id	passed
+test/cert/workflow.test.ts	polling re-trigger with a changed target leaves a reused (not created) record untouched	passed
+test/cert/workflow.test.ts	polling re-trigger with an unchanged target keeps the record and starts a new window	passed
+test/cert/workflow.test.ts	polling status comparison ignores case	passed
+test/cert/workflow.test.ts	polling timeout leaves the run in DCV_WRITTEN, waiting, with the CNAME in place	passed
+test/cert/workflow.test.ts	reissue step a network error or unreadable answer leaves the run undetermined, never resent automatically	passed
+test/cert/workflow.test.ts	reissue step an error answer from Namecheap means "not accepted": back to CSR_GENERATED, retry sends again	passed
+test/cert/workflow.test.ts	reissue step the pending certificate id is stored when the reissue is accepted	passed
+test/cert/workflow.test.ts	session hold a stopped execution (kill) releases its hold too	passed
+test/cert/workflow.test.ts	session hold nothing is held while the run waits for the owner; each owner action takes a new hold	passed
+test/cert/workflow.test.ts	session hold the hold is taken before any connection is made, and released when the run stops	passed
+test/cert/workflow.test.ts	validation CNAME a crash between creating the record and saving its id is recognised on retry: the record is still deleted at cleanup	passed
+test/cert/workflow.test.ts	validation CNAME a failed cleanup is a warning: deployment continues, and the cleanup can be retried	passed
+test/cert/workflow.test.ts	validation CNAME a record created by the run is deleted by abandon, by its stored id	passed
+test/cert/workflow.test.ts	validation CNAME abandon with a failing delete still abandons, warns, and the retry removes the record	passed
+test/cert/workflow.test.ts	validation CNAME an existing record with other content fails the step showing both values and is not overwritten	passed
+test/cert/workflow.test.ts	validation CNAME an identical existing record is reused and still present after cleanup	passed
+test/cert/workflow.test.ts	validation CNAME an identical existing record is still present after abandon	passed
+test/cert/workflow.test.ts	validation CNAME writes the zone-completed name with the target exactly as returned	passed
+test/context-bridge.test.ts	context bridge does nothing and passes data through before an implementation is plugged in	passed
+test/context-bridge.test.ts	context bridge objects captured before the replacement forward to the implementation plugged in later	passed
+test/core-channels.test.ts	U3 with a secret over the length limit a 4097-character secret is rejected before the host is created or changed	passed
+test/core-channels.test.ts	core:hosts channels a corrupt hosts file is reported and left untouched	passed
+test/core-channels.test.ts	core:hosts channels a failed probe is an error and nothing is stored	passed
+test/core-channels.test.ts	core:hosts channels a passphrase or password is optional	passed
+test/core-channels.test.ts	core:hosts channels accepts an IPv6 address and the documentation IPv6 range	passed
+test/core-channels.test.ts	core:hosts channels confirm requires the fingerprint that the last probe returned	passed
+test/core-channels.test.ts	core:hosts channels creates a host, lists it with the per-host secret status and persists	passed
+test/core-channels.test.ts	core:hosts channels editing keeps the host's own name and the confirmed fingerprint unless address or port changes	passed
+test/core-channels.test.ts	core:hosts channels rejects an empty port, a non-integer port and duplicate tags	passed
+test/core-channels.test.ts	core:hosts channels removal deletes the host and its secrets; a jump host in use cannot be removed	passed
+test/core-channels.test.ts	core:hosts channels returns a message per field for invalid input	passed
+test/core-channels.test.ts	core:logs channels a bad operation id or month is an error, not a file read	passed
+test/core-channels.test.ts	core:logs channels lists months that have operations and pages operations and lines	passed
+test/core-channels.test.ts	core:secrets channels a passphrase never gets last4, however long	passed
+test/core-channels.test.ts	core:secrets channels an 11-character API key shows only "set"	passed
+test/core-channels.test.ts	core:secrets channels lists declared slots with status; last4 only for API keys of 12 or more characters	passed
+test/core-channels.test.ts	core:secrets channels overwrite and clear return the new status each time; clearing an unset secret succeeds	passed
+test/core-channels.test.ts	core:secrets channels rejects names outside any declared slot or existing host	passed
+test/core-channels.test.ts	core:secrets channels rejects values shorter than 6 and longer than 4096 characters, and accepts 6	passed
+test/core-channels.test.ts	core:secrets channels stores per-host secrets under the host name	passed
+test/core-channels.test.ts	no channel returns a secret value every registered channel, called with plausible payloads, never echoes a stored secret	passed
+test/core-channels.test.ts	review fix U5: a probe that returns after an update is not recorded a probe started after the update works normally	passed
+test/core-channels.test.ts	review fix U5: a probe that returns after an update is not recorded an update of another host does not make this probe stale	passed
+test/core-channels.test.ts	review fix U5: a probe that returns after an update is not recorded update while the probe is in flight: the probe fails as stale and confirm is rejected	passed
+test/core-channels.test.ts	review fixes U1, U3, U4 U1: an update discards the last probe, even one that left the fingerprint empty	passed
+test/core-channels.test.ts	review fixes U1, U3, U4 U1: an update that changes nothing about the route also discards the probe	passed
+test/core-channels.test.ts	review fixes U1, U3, U4 U3: a failing update does not delete the other authentication method's secret	passed
+test/core-channels.test.ts	review fixes U1, U3, U4 U3: a too-short new secret on update changes nothing (record, old secrets)	passed
+test/core-channels.test.ts	review fixes U1, U3, U4 U3: a too-short secret on create creates no host	passed
+test/core-channels.test.ts	review fixes U1, U3, U4 U4: a secret can only be set under the name of the host's current auth type	passed
+test/data/flow.test.ts	all data is sealed a certificate index without a folder is skipped when listing; a damaged index is an error and is not rebuilt	passed
+test/data/flow.test.ts	all data is sealed a data file altered on disk puts only its store into the error state; the others keep working	passed
+test/data/flow.test.ts	all data is sealed a new domain is added to the index before its folder is created	passed
+test/data/flow.test.ts	all data is sealed after a full flow nothing readable is in any file or name of the data folder	passed
+test/data/flow.test.ts	all data is sealed all data files have mode 0600	passed
+test/data/flow.test.ts	all data is sealed change password re-wraps only the key: every data file stays byte-identical and the old files read with the new password	passed
+test/data/flow.test.ts	all data is sealed locked: every data call is refused as locked and no data file is read or changed	passed
+test/data/flow.test.ts	gate errors reach the caller with their code AuthError for MIGRATING is part of the error codes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at file:after-plain-removed leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at file:before-plain-removed leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at file:sealed-written leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at file:verified leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at folder:after-rename leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at folder:before-rename leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at format:after-write leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at format:before-write leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at index:after-write leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at index:before-write leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at log:after-replace leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at log:before-replace leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at log:sealed-written leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at log:verified leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a crash at temp-cleanup:after leaves readable data and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a failure of one file keeps format 1, is reported with the file, lets the unlock succeed and the next unlock completes	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a file that is already sealed is left untouched and not rewritten	passed
+test/data/flow.test.ts	migration of an installation of the earlier version a lock request during the migration is remembered: the app ends locked and the unlock hook does not run	passed
+test/data/flow.test.ts	migration of an installation of the earlier version after format 2 a plain data file is an error: not read, not migrated, not overwritten	passed
+test/data/flow.test.ts	migration of an installation of the earlier version an unexpected error in the migration does not block the unlock; the format stays 1	passed
+test/data/flow.test.ts	migration of an installation of the earlier version editing the data format number in auth.json makes the unlock fail as a wrong password	passed
+test/data/flow.test.ts	migration of an installation of the earlier version format 2 is not written when auth.json changed during the migration (for example a password change): the run counts as failed	passed
+test/data/flow.test.ts	migration of an installation of the earlier version is skipped while a hold is active (a run still works after a lock) and runs at a later unlock	passed
+test/data/flow.test.ts	migration of an installation of the earlier version refuses every other caller as MIGRATING for the whole run: data calls, log writes, unlock, change password, reset, setup	passed
+test/data/flow.test.ts	migration of an installation of the earlier version setup on an installation that has plain data and old secrets: secrets are deleted first, the rest is encrypted	passed
+test/data/flow.test.ts	migration of an installation of the earlier version the first unlock encrypts the files, renames the folders, removes old temporary files and writes format 2	passed
+test/data/flow.test.ts	migration of an installation of the earlier version the unlock hook runs after the migration of that call, not before	passed
+test/data/flow.test.ts	migration of an installation of the earlier version two old folders that normalize to one name are merged into one identifier folder	passed
+test/data/flow.test.ts	migration of an installation of the earlier version while a folder named by a domain is left, the certificate store refuses reads and writes as MIGRATING	passed
+test/data/flow.test.ts	reset ends a hold and drops the key before it deletes: a run that is still writing cannot leave a file behind	passed
+test/data/flow.test.ts	reset erases every app file and folder, leaves what Electron wrote, and starts at "no password"	passed
+test/data/flow.test.ts	reset stops with an error before auth.json when a deletion fails, and can be repeated	passed
+test/data/format.test.ts	domain normalization lower case, one trailing dot removed, wildcard kept, internationalized names converted	passed
+test/data/format.test.ts	sealed JsonStore a file copied to another path fails there (role binding)	passed
+test/data/format.test.ts	sealed JsonStore a file with a higher format version is an error state and is not overwritten	passed
+test/data/format.test.ts	sealed JsonStore a plain file is read while plain files are accepted (the next write seals it) and is an error afterwards	passed
+test/data/format.test.ts	sealed JsonStore a tampered file sets the error state with the stored-data message, is never overwritten and never read as empty	passed
+test/data/format.test.ts	sealed JsonStore locked: a write creates nothing and a read of an existing file is refused without touching the error state	passed
+test/data/format.test.ts	sealed JsonStore the temporary file of a write holds only sealed bytes	passed
+test/data/format.test.ts	sealed file format a file opens only for its own role: another path, another header byte or another version fails	passed
+test/data/format.test.ts	sealed file format a hosts file is header, nonce, ciphertext, tag; it opens with the formula and the role (path in the data folder)	passed
+test/data/format.test.ts	sealed file format a log line is "1." and base64 of nonce, ciphertext, tag; it opens with the formula and fails at another position	passed
+test/data/format.test.ts	sealed file format every write uses a fresh nonce	passed
+test/data/format.test.ts	sealed file format roles are paths relative to the data folder with "/" as separator	passed
+test/data/format.test.ts	sealed file format the folder identifier is the first 16 bytes of HMAC-SHA-256 with the HKDF name key, as 32 hex characters	passed
+test/data/format.test.ts	sealed file format the production object refuses everything until a keyring is installed	passed
+test/data/format.test.ts	sealed logs a changed month index line makes that month's listing an error; a line copied from another month fails	passed
+test/data/format.test.ts	sealed logs a changed, swapped, duplicated or removed middle line makes only that operation unreadable	passed
+test/data/format.test.ts	sealed logs a plain line is accepted while plain files are accepted and is an error afterwards	passed
+test/data/format.test.ts	sealed logs every line of an operation file and of the index is sealed; no message is readable	passed
+test/data/format.test.ts	sealed logs locked: starting, reading and listing are refused and nothing is written	passed
+test/data/format.test.ts	sealed logs paging is unchanged: a cursor walks the lines and the last page has no next	passed
+test/data/format.test.ts	sealed logs performance: the first page of a 10,000-line log opens within 500 ms; sealing and opening 10,000 lines within 5 s	passed
+test/data/format.test.ts	sealed logs the number of a line advances only after it was sealed: a refused line leaves no gap	passed
+test/data/gate.test.ts	gate answers on the channels a handler that fails with the gate error code answers LOCKED or MIGRATING, not INTERNAL	passed
+test/data/gate.test.ts	gate answers on the channels the lock guard answers MIGRATING first while a migration runs, LOCKED otherwise, and leaves "always" channels alone	passed
+test/data/gate.test.ts	production wiring (src/main/index.ts) calls the unlock hooks and sets the default tray at every lock, and erases only the listed tools	passed
+test/data/gate.test.ts	production wiring (src/main/index.ts) no production file outside the data cipher module constructs the in-memory cipher by name, except as a default parameter of a service	passed
+test/data/gate.test.ts	production wiring (src/main/index.ts) takes the single-instance lock after the data folder is fixed, quits without it, and shows the window on a second start	passed
+test/data/gate.test.ts	production wiring (src/main/index.ts) uses one data cipher that starts refusing, installs AuthService behind it, and never the in-memory test cipher	passed
+test/data/gate.test.ts	registry hooks lists the tools that convert their own data and the ids of tools that failed to load	passed
+test/data/gate.test.ts	registry hooks onAppStart and onUnlock are separate: starting the app never calls onUnlock	passed
+test/data/gate.test.ts	registry hooks onUnlock runs for every healthy tool; an error is logged and does not stop the others or mark the tool failed	passed
+test/data/gate.test.ts	the certificate tool reads nothing at start the daily tick while locked is skipped silently; the first check runs from onUnlock	passed
+test/data/qa-fixes.test.ts	M1: an old temporary file that cannot be removed fails only itself a stale temp file in a read-only folder is reported by its path; the other files are still converted	passed
+test/data/qa-fixes.test.ts	M2: a damaged sealed file beside the plain file is written again a cert.pem.enc that does not authenticate does not fail the run: it is rewritten and the plain file is removed	passed
+test/data/qa-fixes.test.ts	M2: a damaged sealed file beside the plain file is written again a fullchain.pem.enc that does not authenticate does not fail the run: it is rewritten and the plain file is removed	passed
+test/data/review-fixes.test.ts	P1: a damaged or locked run file is an error, not "no run" a locked app is not "no run" either	passed
+test/data/review-fixes.test.ts	P1: a damaged or locked run file is an error, not "no run" a missing runs folder and a deleted run file still mean "no run"	passed
+test/data/review-fixes.test.ts	P1: a damaged or locked run file is an error, not "no run" a runs folder that cannot be listed is an error, not "no run"	passed
+test/data/review-fixes.test.ts	P1: a damaged or locked run file is an error, not "no run" after one run file is altered, getRun, startRun and setConfig all answer the damaged-data error	passed
+test/data/review-fixes.test.ts	P2: a damaged store stops the expiry check visibly, once per unlock a locked app stays silent	passed
+test/data/review-fixes.test.ts	P2: a damaged store stops the expiry check visibly, once per unlock an altered certificate metadata file sends the store message to the status bar; the daily tick adds nothing; the next unlock reports again	passed
+test/data/review-fixes.test.ts	P2: a damaged store stops the expiry check visibly, once per unlock an altered reminder state file is reported the same way	passed
+test/data/review-fixes.test.ts	P3: a stray file in the certificates folder is not an unconverted folder .DS_Store beside the index does not stop reads or writes, with plain files accepted or not	passed
+test/data/review-fixes.test.ts	P3: a stray file in the certificates folder is not an unconverted folder a folder named by a domain still blocks while plain files are accepted, and no longer after format 2	passed
+test/data/review-fixes.test.ts	P4: the run store makes no folder of its own workflow.ts does not create the runs folder before sealing	passed
+test/data/review-fixes.test.ts	P5: the name-based cipher refuses format prefixes names starting with H6ENC or H6LOG fail in both directions; other names work	passed
+test/data/review-fixes.test.ts	P6: gate errors pass through the key reader a LOCKED failure of the name cipher is rethrown as it is, not as "private key unreadable"	passed
+test/data/review-fixes.test.ts	P6: gate errors pass through the key reader a MIGRATING failure of the name cipher is rethrown as it is, not as "private key unreadable"	passed
+test/data/review-fixes.test.ts	P7: a damaged certificate store refuses a new run before any reissue after the certificate metadata is altered, startRun is rejected and Namecheap is never called	passed
+test/data/store-status-bar.test.tsx	a damaged store reaches the status bar a damaged certificate run file: the Run tab and the status bar both show the run store message	passed
+test/data/store-status-bar.test.tsx	a damaged store reaches the status bar cert/config.json damaged: the Configuration tab shows an error naming the store	passed
+test/data/store-status-bar.test.tsx	a damaged store reaches the status bar cert/config.json damaged: the status bar shows the text	passed
+test/data/store-status-bar.test.tsx	a damaged store reaches the status bar hosts.json damaged: Hosts section (Deployment targets tab) shows the exact text	passed
+test/data/store-status-bar.test.tsx	a damaged store reaches the status bar hosts.json damaged: the status bar shows the text too (spec: status bar AND affected view)	passed
+test/data/store-status-bar.test.tsx	a damaged store reaches the status bar log month index damaged: the Logs view lists nothing and shows the log error	passed
+test/data/store-status-bar.test.tsx	a damaged store reaches the status bar log operation file damaged: the Logs view shows the log error for that operation	passed
+test/data/store-status-bar.test.tsx	a damaged store reaches the status bar log operation file damaged: the status bar shows the text	passed
+test/dispatcher.test.ts	Dispatcher (pure, no Electron) a guard that throws stops the handler from running	passed
+test/dispatcher.test.ts	Dispatcher (pure, no Electron) a tool cannot register outside its prefix: names with colons or core names are refused	passed
+test/dispatcher.test.ts	Dispatcher (pure, no Electron) emit sends events on the prefixed channel	passed
+test/dispatcher.test.ts	Dispatcher (pure, no Electron) guards run in order and see the channel and its metadata	passed
+test/dispatcher.test.ts	Dispatcher (pure, no Electron) handler errors become INTERNAL results and messages pass through the redactor	passed
+test/dispatcher.test.ts	Dispatcher (pure, no Electron) lists every channel including core ones, with metadata defaulting to requires-unlock	passed
+test/dispatcher.test.ts	Dispatcher (pure, no Electron) prefixes tool channels: tool "cert" registering "start" gives tool:cert:start	passed
+test/dispatcher.test.ts	Dispatcher (pure, no Electron) registering the same channel twice throws and names the channel	passed
+test/dispatcher.test.ts	Dispatcher (pure, no Electron) rejects an unknown channel and runs nothing	passed
+test/dispatcher.test.ts	Dispatcher (pure, no Electron) unregisterTool removes only that tool's channels	passed
+test/hosts.test.ts	HostsService a corrupt hosts file is reported and left untouched	passed
+test/hosts.test.ts	HostsService a registered removal guard can refuse with its reason, and nothing is removed or deleted	passed
+test/hosts.test.ts	HostsService accepts hostnames, IPv4 and IPv6 addresses	passed
+test/hosts.test.ts	HostsService concurrency, route changes, shape and key path a change of jump host clears the confirmed fingerprint, even with address and port unchanged	passed
+test/hosts.test.ts	HostsService concurrency, route changes, shape and key path a hosts file with the wrong shape is corruption: not loaded, not overwritten	passed
+test/hosts.test.ts	HostsService concurrency, route changes, shape and key path concurrent create and fingerprint store do not lose either change	passed
+test/hosts.test.ts	HostsService concurrency, route changes, shape and key path requires an absolute key file path and rejects duplicate tags	passed
+test/hosts.test.ts	HostsService concurrency, route changes, shape and key path ten concurrent creates all persist with distinct ids	passed
+test/hosts.test.ts	HostsService defaults the port to 22	passed
+test/hosts.test.ts	HostsService keeps the confirmed fingerprint unless address or port changes	passed
+test/hosts.test.ts	HostsService persists a host and loads it unchanged in a new service instance	passed
+test/hosts.test.ts	HostsService refuses to remove a host that is another host's jump host	passed
+test/hosts.test.ts	HostsService rejects a duplicate name but lets a host keep its own name when edited	passed
+test/hosts.test.ts	HostsService rejects a longer jump host cycle (a -> b -> c -> a)	passed
+test/hosts.test.ts	HostsService rejects invalid fields with a message per field	passed
+test/hosts.test.ts	HostsService rejects unknown, self and cyclic jump hosts	passed
+test/hosts.test.ts	HostsService removal deletes the host secrets	passed
+test/import-boundary.test.ts	import boundary a renderer file importing fs fails the check	passed
+test/import-boundary.test.ts	import boundary allows what the design allows: shared types, own ui, tool ui from the renderer	passed
+test/import-boundary.test.ts	import boundary catches a tool ui importing the non-ui part of its tool, and a tool importing another tool	passed
+test/import-boundary.test.ts	import boundary catches node: prefixed, electron, ssh2 and require() forms in renderer and tool ui	passed
+test/import-boundary.test.ts	import boundary catches renderer imports of src/main and src/preload	passed
+test/import-boundary.test.ts	import boundary importsOf reads static, dynamic, side-effect and re-export forms	passed
+test/import-boundary.test.ts	import boundary the real source tree has no violations	passed
+test/json-store.test.ts	JsonStore enters an error state on invalid JSON, refuses writes and leaves the file untouched	passed
+test/json-store.test.ts	JsonStore keeps the previous content when the write fails between temp file and rename	passed
+test/json-store.test.ts	JsonStore modify, shape check and forced overwrite a modify that throws writes nothing and does not block the next one	passed
+test/json-store.test.ts	JsonStore modify, shape check and forced overwrite a value the shape check rejects is treated as corruption and left untouched	passed
+test/json-store.test.ts	JsonStore modify, shape check and forced overwrite forceWrite replaces an unreadable file and clears the error state	passed
+test/json-store.test.ts	JsonStore modify, shape check and forced overwrite serializes read-modify-write: 25 concurrent increments are all counted	passed
+test/json-store.test.ts	JsonStore reads a missing file as the empty value	passed
+test/json-store.test.ts	JsonStore treats an unknown version as an error state	passed
+test/json-store.test.ts	JsonStore writes with mode 0600 and round-trips	passed
+test/logs.test.ts	LogsService a secret saved but never read is still redacted once registered (register on save)	passed
+test/logs.test.ts	LogsService an empty month lists nothing; path-like ids and months are rejected	passed
+test/logs.test.ts	LogsService an unknown operation id reads as empty	passed
+test/logs.test.ts	LogsService caps the page size at the hard maximum	passed
+test/logs.test.ts	LogsService lists operations of a month newest first with their outcome, and pages with a cursor	passed
+test/logs.test.ts	LogsService ordering lists operations newest start time first, not in reverse creation order	passed
+test/logs.test.ts	LogsService reads lines in pages by offset and returns next only when more remain	passed
+test/logs.test.ts	LogsService redaction of structured fields leaves non-secret structured values readable	passed
+test/logs.test.ts	LogsService redaction of structured fields redacts a secret with quotes and backslashes anywhere in fields, in raw and JSON-escaped form	passed
+test/logs.test.ts	LogsService writes redacted lines: secret value, PEM block and ApiKey URL are all removed on disk	passed
+test/notify.test.ts	NotifyService shows a notification with the given title and body and switches the tray state	passed
+test/redactor.test.ts	Redactor ignores registered values shorter than 6 characters	passed
+test/redactor.test.ts	Redactor leaves ordinary text alone	passed
+test/redactor.test.ts	Redactor masks Authorization header values	passed
+test/redactor.test.ts	Redactor masks a credentialed URL: user:pass@ and ApiKey	passed
+test/redactor.test.ts	Redactor matches parameter names case-insensitively	passed
+test/redactor.test.ts	Redactor replaces RSA/EC style private key headers too	passed
+test/redactor.test.ts	Redactor replaces a whole PEM private key block	passed
+test/redactor.test.ts	Redactor replaces registered exact secret values	passed
+test/redactor.test.ts	URL-encoded secrets the encoded forms (upper-case, lower-case escapes, plus for space) are removed too	passed
+test/redactor.test.ts	URL-encoded secrets unregister removes the encoded forms with the secret	passed
+test/redesign/boundary.test.ts	src/shared/ui boundary a tool page and the renderer may use it	passed
+test/redesign/boundary.test.ts	src/shared/ui boundary is treated as renderer code: Node, Electron, main and preload imports are violations	passed
+test/redesign/boundary.test.ts	src/shared/ui boundary shared UI and tool pages must not import the renderer; the renderer may import both	passed
+test/redesign/boundary.test.ts	src/shared/ui boundary the main process and the preload script must not import it	passed
+test/redesign/dock-icon.test.ts	generated Dock icon is 1024 x 1024 with an alpha channel	passed
+test/redesign/dock-icon.test.ts	generated Dock icon refuses input it does not support	passed
+test/redesign/dock-icon.test.ts	generated Dock icon the committed file has the same pixels as a fresh generation	passed
+test/redesign/dock-icon.test.ts	generated Dock icon the corners of the content square are cut by the radius, the edge middles are opaque	passed
+test/redesign/dock-icon.test.ts	generated Dock icon the four corners and the whole outer margin are transparent, the center is opaque	passed
+test/redesign/dock-icon.test.ts	generated Dock icon two runs give identical bytes	passed
+test/redesign/styles.test.ts	color literal rule no source has an inline style, a style element, or a color in fill / stroke	passed
+test/redesign/styles.test.ts	color literal rule no style sheet other than tokens.css has a color literal	passed
+test/redesign/styles.test.ts	color literal rule the scan sees the style sheets and the sources (a missing file must not pass)	passed
+test/redesign/styles.test.ts	color literal rule the scanner itself finds literals (it can fail)	passed
+test/redesign/styles.test.ts	component rules (read from the style sheet text) body text is 13 px	passed
+test/redesign/styles.test.ts	component rules (read from the style sheet text) controls use the medium radius, cards and dialogs the large one	passed
+test/redesign/styles.test.ts	component rules (read from the style sheet text) interactive targets are at least 28 px	passed
+test/redesign/styles.test.ts	component rules (read from the style sheet text) the focus ring is 2 px in the focus color with a 2 px offset	passed
+test/redesign/styles.test.ts	component rules (read from the style sheet text) the sheets never switch the theme by a class or an attribute (the system decides)	passed
+test/redesign/styles.test.ts	component rules (read from the style sheet text) the sidebar is 200 px, the primary button uses the on-primary text color	passed
+test/redesign/styles.test.ts	tokens has the spacing grid, radii and fonts of the design	passed
+test/redesign/styles.test.ts	tokens light and dark values equal the design tokens (docs/design/tokens.css)	passed
+test/redesign/styles.test.ts	tokens the dark block defines every color token of the light block	passed
+test/redesign/styles.test.ts	tokens the window background colors equal the --bg tokens	passed
+test/redesign/styles.test.ts	window options and icon names: the page title and the tray tooltip are "Hangar 6½"; the Cloudflare record comment is unchanged	passed
+test/redesign/styles.test.ts	window options and icon packaging points at that one file, and the main process resolves it from the build, not from docs/	passed
+test/redesign/styles.test.ts	window options and icon the display name does not move the runtime name or the data folder	passed
+test/redesign/styles.test.ts	window options and icon the in-window mascot is byte-identical to docs/app-icon.png; the only other PNG is the generated Dock icon	passed
+test/redesign/styles.test.ts	window options and icon window title and sizes	passed
+test/redesign/ui.test.tsx	app icon is decorative (empty alt) on the set-password screen, the lock screen and the sidebar	passed
+test/redesign/ui.test.tsx	certificates page host cards show the host name; the id is the fallback; equal names both show	passed
+test/redesign/ui.test.tsx	certificates page the abandon confirmation is an in-page box: Escape and "Keep run" cancel it and focus returns to "Abandon run"	passed
+test/redesign/ui.test.tsx	certificates page without a readable hosts list the ids are shown	passed
+test/redesign/ui.test.tsx	copy buttons a failed or missing clipboard shows "Copy failed"	passed
+test/redesign/ui.test.tsx	copy buttons both fingerprints of a changed key have their own button	passed
+test/redesign/ui.test.tsx	copy buttons copies exactly the displayed fingerprint; the block text is only the fingerprint	passed
+test/redesign/ui.test.tsx	copy buttons no secret screen has a copy button, and no secret control reveals a value	passed
+test/redesign/ui.test.tsx	copy buttons the Deployment targets tab copies the command text and the Run tab copies the CNAME name and target	passed
+test/redesign/ui.test.tsx	host row actions visible text is short, the accessible name carries the host name	passed
+test/redesign/ui.test.tsx	modal dialogs Escape closes the dialog, never confirms, and focus returns to the opener	passed
+test/redesign/ui.test.tsx	modal dialogs Escape in the probing state closes it, and in the removal dialog it cancels without removing	passed
+test/redesign/ui.test.tsx	modal dialogs Tab and Shift+Tab stay inside the dialog	passed
+test/redesign/ui.test.tsx	modal dialogs a click on the scrim does nothing	passed
+test/redesign/ui.test.tsx	modal dialogs a failed confirmation keeps focus inside the dialog and Escape still closes it (D1)	passed
+test/redesign/ui.test.tsx	modal dialogs the host-key dialog is modal, has a visible title, and focus is inside it	passed
+test/redesign/ui.test.tsx	modal dialogs the key-change warning uses the error tone and keeps its text and role (D2)	passed
+test/redesign/ui.test.tsx	modal dialogs when the opening control is gone, focus moves to the main content area	passed
+test/redesign/ui.test.tsx	status is never color alone every step status shows its word and its own icon shape	passed
+test/redesign/ui.test.tsx	status is never color alone host key state badges carry a word and an icon	passed
+test/redesign/ui.test.tsx	status is never color alone the status bar levels show a word and an icon shape	passed
+test/registry.test.ts	Registry a tool registering the same action twice fails startup and names the channel	passed
+test/registry.test.ts	Registry a tool that throws on register is logged and skipped; others still register	passed
+test/registry.test.ts	Registry exposes declared secret slots of healthy tools	passed
+test/registry.test.ts	Registry gives every tool the same session and cipher entries as the shared context	passed
+test/registry.test.ts	Registry onAppStart runs after registration; a failing onAppStart marks only that tool failed and removes its channels	passed
+test/registry.test.ts	Registry registers tools: they appear in the list and their channels are callable	passed
+test/registry.test.ts	Registry two tools with the same id fail startup	passed
+test/registry.test.ts	Registry validates id and title	passed
+test/repo-hygiene.test.ts	IPv6 addresses and host names in fixtures (UI-TC-144, UI-TC-145) gitleaks does not trip over ordinary code (times, CSS pseudo elements, ternaries, MAC-like text)	passed
+test/repo-hygiene.test.ts	IPv6 addresses and host names in fixtures (UI-TC-144, UI-TC-145) gitleaks flags IPv6 outside 2001:db8::/32 in every common form and accepts the documentation range and ::1	passed
+test/repo-hygiene.test.ts	IPv6 addresses and host names in fixtures (UI-TC-144, UI-TC-145) gitleaks flags a host name field outside example.com and accepts example.com and its subdomains	passed
+test/repo-hygiene.test.ts	IPv6 addresses and host names in fixtures (UI-TC-144, UI-TC-145) the tracked-file patterns agree with the scanner on the same samples	passed
+test/repo-hygiene.test.ts	pre-commit hook blocks a commit that stages a secret, and allows a clean one	passed
+test/repo-hygiene.test.ts	pre-commit hook fails with an install hint when gitleaks is missing instead of passing silently	passed
+test/repo-hygiene.test.ts	repository hygiene .gitignore lists the files that must never be committed	passed
+test/repo-hygiene.test.ts	repository hygiene code, tests and fixtures hold only documentation IPs and hosts: example.com, 192.0.2.0/24	passed
+test/repo-hygiene.test.ts	repository hygiene git really ignores such files (the ignore rules work, not just exist)	passed
+test/repo-hygiene.test.ts	repository hygiene gitleaks is installed (a missing scanner must fail, not pass silently)	passed
+test/repo-hygiene.test.ts	repository hygiene the repository is clean	passed
+test/repo-hygiene.test.ts	repository hygiene the scan flags an IP outside 192.0.2.0/24 and accepts 192.0.2.x (code, tests and fixtures)	passed
+test/repo-hygiene.test.ts	repository hygiene the scan is effective: a fake token in a temp copy is found	passed
+test/repo-hygiene.test.ts	version strings are not addresses (AS-TC-157) gitleaks accepts "version": "x.x.x.x" but still flags the same digits as an address	passed
+test/secrets.test.ts	SecretsService (fake crypto backend, no Electron) applies the cipher layer in both directions and passes the secret name	passed
+test/secrets.test.ts	SecretsService (fake crypto backend, no Electron) delete and deleteByPrefix remove entries	passed
+test/secrets.test.ts	SecretsService (fake crypto backend, no Electron) describe never returns last4 for passphrases and passwords, whatever the length	passed
+test/secrets.test.ts	SecretsService (fake crypto backend, no Electron) describe returns last4 for an API key of at least 12 characters	passed
+test/secrets.test.ts	SecretsService (fake crypto backend, no Electron) describe returns no last4 for an API key shorter than 12 characters	passed
+test/secrets.test.ts	SecretsService (fake crypto backend, no Electron) never writes the plain value to disk	passed
+test/secrets.test.ts	SecretsService (fake crypto backend, no Electron) refuses to save when encryption is unavailable and writes no file	passed
+test/secrets.test.ts	SecretsService (fake crypto backend, no Electron) registers every stored value with the redactor, so logs mask it	passed
+test/secrets.test.ts	SecretsService (fake crypto backend, no Electron) rejects malformed names	passed
+test/secrets.test.ts	SecretsService (fake crypto backend, no Electron) rejects secrets shorter than 6 characters	passed
+test/secrets.test.ts	SecretsService concurrency, shape and reset an entries value that is not a map of strings counts as corruption	passed
+test/secrets.test.ts	SecretsService concurrency, shape and reset clearAll deletes the file, also a corrupt one, and the store then reads empty	passed
+test/secrets.test.ts	SecretsService concurrency, shape and reset many mixed concurrent set, delete and deleteByPrefix calls end in a consistent file	passed
+test/secrets.test.ts	SecretsService concurrency, shape and reset two concurrent sets of different names both survive	passed
+test/ssh.test.ts	SshService (in-process ssh2 server) a failed probe is an error, not an empty fingerprint	passed
+test/ssh.test.ts	SshService (in-process ssh2 server) checks the target fingerprint through the jump host too	passed
+test/ssh.test.ts	SshService (in-process ssh2 server) connects when the stored fingerprint matches and runs a command	passed
+test/ssh.test.ts	SshService (in-process ssh2 server) probeHostKey returns the presented fingerprint without a stored one, and runs no command or upload	passed
+test/ssh.test.ts	SshService (in-process ssh2 server) reaches the target through a jump host and runs the command on the target only	passed
+test/ssh.test.ts	SshService (in-process ssh2 server) redacts a registered secret from command output	passed
+test/ssh.test.ts	SshService (in-process ssh2 server) refuses a jump chain deeper than one level	passed
+test/ssh.test.ts	SshService (in-process ssh2 server) refuses to connect when no fingerprint is stored, and sends nothing	passed
+test/ssh.test.ts	SshService (in-process ssh2 server) refuses to connect when the server presents a different fingerprint	passed
+test/ssh.test.ts	SshService (in-process ssh2 server) the fingerprint has the form SHA256:<base64> and is compared exactly	passed
+test/ssh.test.ts	SshService (in-process ssh2 server) uploads a buffer over SFTP with the requested mode	passed
+test/ssh.test.ts	SshService failure handling a connection reset after the session is ready fails the operation and does not crash the process	passed
+test/ssh.test.ts	SshService failure handling an upload that never completes fails with TIMEOUT instead of hanging	passed
+test/tool-electron-ban.test.ts	tools must not use Electron directly (ipcMain) does not flag a tool that only uses the ToolContext	passed
+test/tool-electron-ban.test.ts	tools must not use Electron directly (ipcMain) eslint fails on a tool importing ipcMain from electron	passed
+test/tool-electron-ban.test.ts	tools must not use Electron directly (ipcMain) src/main may still import electron (only tools are restricted)	passed
+test/tool-electron-ban.test.ts	tools must not use Electron directly (ipcMain) the import-boundary check flags a tool that imports electron, in any import form	passed
+test/tool-loader.test.ts	tool loading a loader that rejects with a non-Error is also reported	passed
+test/tool-loader.test.ts	tool loading a module that throws while being imported is reported and skipped; the others load	passed
+test/tool-loader.test.ts	tool loading the app still starts: the registry lists the broken tool as failed, registers the good one and answers its channel	passed
+test/ui/adjustments.test.tsx	Deployment targets live only in the Certificates Deployment targets tab the heading is in the cert Deployment targets tab, not in the Configuration tab, and in none of the three Settings tabs	passed
+test/ui/adjustments.test.tsx	the certificate chain check is gone from the UI the Configuration tab has no chain section, text area or button	passed
+test/ui/cert-config-sections.test.tsx	provider sections help texts are fixed and linked to their inputs; example addresses stay in 192.0.2.0/24	passed
+test/ui/cert-config-sections.test.tsx	provider sections places every field in its own section, in the specified order	passed
+test/ui/cert-config-sections.test.tsx	provider sections shows the headings Certificate, Namecheap, Cloudflare in that order; the old heading and old labels are gone	passed
+test/ui/cert-config-sections.test.tsx	provider sections status lines: set with the last four, and not set, each pointing to the Secrets tab	passed
+test/ui/cert-config-sections.test.tsx	provider sections the two notes about values kept during a run sit in their own sections with the fixed texts	passed
+test/ui/cert-config-sections.test.tsx	provider sections with the checkbox on, "Command user name" sits between the checkbox and the IPv4 field	passed
+test/ui/cert-config-sections.test.tsx	the Namecheap username an empty username with the checkbox off shows Required under the single field and nothing for the hidden one	passed
+test/ui/cert-config-sections.test.tsx	the Namecheap username an invalid IPv4 address is refused with the existing message under that field	passed
+test/ui/cert-config-sections.test.tsx	the Namecheap username both stored values empty: the checkbox is off	passed
+test/ui/cert-config-sections.test.tsx	the Namecheap username checkbox on with an empty "Command user name": Required under that field	passed
+test/ui/cert-config-sections.test.tsx	the Namecheap username old configuration with one empty value: the checkbox is on, both fields are shown, saving requires the empty one	passed
+test/ui/cert-config-sections.test.tsx	the Namecheap username one username with the checkbox off is saved as both API user and user name, and a request carries it for both	passed
+test/ui/cert-config-sections.test.tsx	the Namecheap username stored different values turn the checkbox on and show both unchanged; saving without edits sends the same two values	passed
+test/ui/cert-config-sections.test.tsx	the checkbox for a different user name for commands "Reload configuration" recomputes it from the stored values: equal values turn it off	passed
+test/ui/cert-config-sections.test.tsx	the checkbox for a different user name for commands "Reload configuration" with different stored values turns it on and shows the stored text	passed
+test/ui/cert-config-sections.test.tsx	the checkbox for a different user name for commands a successful save does not recompute the checkbox in the same visit	passed
+test/ui/cert-config-sections.test.tsx	the checkbox for a different user name for commands a text typed with the checkbox on stays when it is unchecked and checked again, without a save	passed
+test/ui/cert-config-sections.test.tsx	the checkbox for a different user name for commands unchecking hides the field, a save stores the username for both, and checking again shows the text typed before	passed
+test/ui/cert-hosts.test.tsx	host management in the Deployment targets tab Settings has no host management and no Hosts tab	passed
+test/ui/cert-hosts.test.tsx	host management in the Deployment targets tab a confirmed host key reaches the status bar of the shell	passed
+test/ui/cert-hosts.test.tsx	host management in the Deployment targets tab adding a host adds a deployment card and keeps typed edits of both configuration tabs; no "Configuration saved"	passed
+test/ui/cert-hosts.test.tsx	host management in the Deployment targets tab after a stale save and a reload, the removed host is still not in the draft: the next save has no target for it and the notice goes	passed
+test/ui/cert-hosts.test.tsx	host management in the Deployment targets tab an open host form is gone after switching tabs and back, with its typed secret	passed
+test/ui/cert-hosts.test.tsx	host management in the Deployment targets tab removing a host keeps every other unsaved edit, on both tabs	passed
+test/ui/cert-hosts.test.tsx	host management in the Deployment targets tab removing a host that has deployment inputs only in the unsaved draft shows no notice	passed
+test/ui/cert-hosts.test.tsx	host management in the Deployment targets tab removing a host with stored deployment settings: card, draft entry and command card go, the notice stays until a save	passed
+test/ui/cert-hosts.test.tsx	host management in the Deployment targets tab renaming a host changes the card title and keeps the typed inputs	passed
+test/ui/cert-hosts.test.tsx	host management in the Deployment targets tab the Hosts section with "Add host" comes first, above the deployment cards and the command confirmation	passed
+test/ui/cert-hosts.test.tsx	host management in the Deployment targets tab with no tool loaded Settings opens on Secrets and there is no host entry	passed
+test/ui/cert-tabs.test.tsx	certificate page tabs a changed host needs a new confirmation, which is given on the Deployment targets tab	passed
+test/ui/cert-tabs.test.tsx	certificate page tabs a configuration that cannot be loaded shows its message on both tabs	passed
+test/ui/cert-tabs.test.tsx	certificate page tabs a field error on the tab that is not shown adds one sentence naming that tab, and the field shows its error there	passed
+test/ui/cert-tabs.test.tsx	certificate page tabs and the other way round: a Configuration field error seen from Deployment targets	passed
+test/ui/cert-tabs.test.tsx	certificate page tabs each configuration tab shows only its own sections	passed
+test/ui/cert-tabs.test.tsx	certificate page tabs leaving for Run discards unsaved edits; coming back loads the stored configuration	passed
+test/ui/cert-tabs.test.tsx	certificate page tabs saving from either tab sends the same request: the whole draft and the loaded certificate id	passed
+test/ui/cert-tabs.test.tsx	certificate page tabs shows Run, Configuration and Deployment targets in that order; Run is selected first	passed
+test/ui/cert-tabs.test.tsx	certificate page tabs the hint about missing hosts is on the Deployment targets tab only, with the new wording	passed
+test/ui/cert-tabs.test.tsx	certificate page tabs the saved notice, the error banner and the stale reload button appear on both tabs; reloading replaces both tabs	passed
+test/ui/cert-tabs.test.tsx	certificate page tabs unsaved edits survive switching between the two configuration tabs	passed
+test/ui/cert.test.tsx	configuration page R2: save sends the id the form was loaded with; a stale answer offers a reload	passed
+test/ui/cert.test.tsx	configuration page adding a service offers the default commands, which are then part of the saved draft	passed
+test/ui/cert.test.tsx	configuration page save shows the field errors of a rejected configuration and keeps the typed values	passed
+test/ui/cert.test.tsx	configuration page shows masked secret status only, and the exact command text to confirm; confirming sends the digest	passed
+test/ui/cert.test.tsx	run page a failed CNAME cleanup is shown as a warning with a retry	passed
+test/ui/cert.test.tsx	run page a poll timeout offers keep waiting and re-trigger, shows the CNAME and the failure text	passed
+test/ui/cert.test.tsx	run page after a password reset only abandon is offered	passed
+test/ui/cert.test.tsx	run page an error answer is displayed	passed
+test/ui/cert.test.tsx	run page an undetermined reissue offers "Send reissue" and "Abandon run" (after a second click), nothing else that sends	passed
+test/ui/cert.test.tsx	run page deployment shows each host with its steps; a failed host has "Retry host", a verified one "Force redeploy"	passed
+test/ui/cert.test.tsx	run page progress events replace the shown run	passed
+test/ui/cert.test.tsx	run page with no run: offers to start one, and starting shows the steps	passed
+test/ui/hosts.test.tsx	failed save reloads the list after a failed update the list is read again	passed
+test/ui/hosts.test.tsx	host key re-verification (U2) an unverified host shows neither the warning nor the match note	passed
+test/ui/hosts.test.tsx	host key re-verification (U2) replacing sends the new fingerprint to confirm	passed
+test/ui/hosts.test.tsx	host key re-verification (U2) says "matches stored fingerprint" and shows no warning when the key is unchanged	passed
+test/ui/hosts.test.tsx	host key re-verification (U2) shows both fingerprints, a changed-key warning and "Replace stored fingerprint" when the key differs	passed
+test/ui/hosts.test.tsx	hosts tab a failed probe shows the error, stores nothing and leaves the host not verified	passed
+test/ui/hosts.test.tsx	hosts tab a refused removal (a guard) shows the reason and keeps the host	passed
+test/ui/hosts.test.tsx	hosts tab a typed secret is cleared once the form closes and is never shown in the list or edit form	passed
+test/ui/hosts.test.tsx	hosts tab an unreadable hosts file is reported instead of an empty list	passed
+test/ui/hosts.test.tsx	hosts tab editing refreshes the list and a changed host asks for a new probe	passed
+test/ui/hosts.test.tsx	hosts tab probe then confirm: the fingerprint is stored only after the user confirms	passed
+test/ui/hosts.test.tsx	hosts tab reject stores nothing and the host stays not verified	passed
+test/ui/hosts.test.tsx	hosts tab removal needs confirmation, mentions secrets, and refreshes the list	passed
+test/ui/hosts.test.tsx	hosts tab sends an empty port as the empty string, not 0 or NaN	passed
+test/ui/hosts.test.tsx	hosts tab shows an empty state and then the list after creating a host (list is re-read)	passed
+test/ui/hosts.test.tsx	hosts tab shows server validation errors next to the field and keeps the form open	passed
+test/ui/hosts.test.tsx	hosts tab shows whether a per-host secret is set without showing it	passed
+test/ui/lock.test.tsx	data encryption texts and the migration after a migration with failures the status bar says so and names the files; without failures it says Ready	passed
+test/ui/lock.test.tsx	data encryption texts and the migration set-password screen: the exact note and warning texts of the spec; the intro names all data	passed
+test/ui/lock.test.tsx	data encryption texts and the migration the old reset wording is gone from the screen	passed
+test/ui/lock.test.tsx	data encryption texts and the migration while migrating, the lock screen is disabled and says so; the form comes back when it ends	passed
+test/ui/lock.test.tsx	data encryption texts and the migration while migrating, the set-password form is disabled and says "Encrypting existing data. Keep the app open."	passed
+test/ui/lock.test.tsx	lock screen a damaged credential file shows the error, offers no unlock, and still offers reset	passed
+test/ui/lock.test.tsx	lock screen a lockout that survived a restart is shown from the status	passed
+test/ui/lock.test.tsx	lock screen a wrong password shows the error and clears the input; the correct one unlocks	passed
+test/ui/lock.test.tsx	lock screen replaces the whole shell: no sidebar, no tool, no settings	passed
+test/ui/lock.test.tsx	lock screen reset warns what is erased; the button is disabled until exactly RESET, then sends it	passed
+test/ui/lock.test.tsx	lock screen shows the lockout, disables Unlock and counts down	passed
+test/ui/lock.test.tsx	locking discards all session state "Lock now" calls core:auth:lock	passed
+test/ui/lock.test.tsx	locking discards all session state a lock event replaces the shell by the lock screen; after unlock the shell starts fresh and typed values are gone	passed
+test/ui/lock.test.tsx	locking discards all session state an open host dialog does not survive a lock	passed
+test/ui/lock.test.tsx	security settings change password rejects a short new password and a mismatch locally	passed
+test/ui/lock.test.tsx	security settings change password: sends old and new, clears the fields, and shows a wrong-old-password error	passed
+test/ui/lock.test.tsx	security settings saves the idle timeout and shows the server error for an out-of-range value	passed
+test/ui/lock.test.tsx	set-password screen a valid password calls setup and then shows the app; the typed password is gone from the page	passed
+test/ui/lock.test.tsx	set-password screen is shown instead of the app when no password exists; no tool is visible	passed
+test/ui/lock.test.tsx	set-password screen rejects wrong lengths and a mismatch locally without calling setup	passed
+test/ui/lock.test.tsx	set-password screen shows the erase warning only when secrets exist	passed
+test/ui/lock.test.tsx	set-password screen shows the error of the main process (for example a rejected setup)	passed
+test/ui/logs.test.tsx	empty month (D-UI-2) a listed month with zero operations shows "No logs"	passed
+test/ui/logs.test.tsx	empty month (D-UI-2) does not show "No logs" while operations are listed	passed
+test/ui/logs.test.tsx	log viewer a read error is shown and keeps the lines already loaded	passed
+test/ui/logs.test.tsx	log viewer a short first page is the last page: no further request is offered	passed
+test/ui/logs.test.tsx	log viewer operations beyond one page are loaded on request with the cursor	passed
+test/ui/logs.test.tsx	log viewer page two requests the next offset and never re-requests page one	passed
+test/ui/logs.test.tsx	log viewer reports an unreadable log store instead of an empty view	passed
+test/ui/logs.test.tsx	log viewer scrolling to the bottom loads the next page once	passed
+test/ui/logs.test.tsx	log viewer shows "No logs" when there are no months	passed
+test/ui/password-field.test.tsx	password manager support change-password form: current-password for the current one, new-password for the others, hidden username, no length cap or check on the current one	passed
+test/ui/password-field.test.tsx	password manager support set-password form: autocomplete new-password, a hidden username field, no length cap, paste is not blocked	passed
+test/ui/password-field.test.tsx	password manager support unlock form: current-password, hidden username, no length rule and no cap: a 40-character password is sent as typed	passed
+test/ui/password-field.test.tsx	show and hide password a failed submit that keeps the typed text keeps the shown state	passed
+test/ui/password-field.test.tsx	show and hide password a successful setup unmounts the screen: the next lock screen shows the field hidden and empty	passed
+test/ui/password-field.test.tsx	show and hide password after a successful password change the shown fields are hidden and empty again	passed
+test/ui/password-field.test.tsx	show and hide password locking while a password is shown in the change form leaves nothing shown on the next screens	passed
+test/ui/password-field.test.tsx	show and hide password returns to hidden when the value becomes empty, including after a wrong unlock clears it	passed
+test/ui/password-field.test.tsx	show and hide password spell checking and automatic correction are off while text is shown	passed
+test/ui/password-field.test.tsx	show and hide password the accessible name of the field stays the label text; the button is outside the label, after the input, before submit	passed
+test/ui/password-field.test.tsx	show and hide password the unlock field: hidden by default, the button toggles text and name and exposes the pressed state	passed
+test/ui/password-field.test.tsx	stored secrets are never revealed the secret-slot and host-secret inputs have no show control and stay password inputs without autocomplete	passed
+test/ui/secrets.test.tsx	empty input (D-UI-1) clicking Save with an empty input is allowed, shows the rejection and keeps the status	passed
+test/ui/secrets.test.tsx	secrets tab Clear updates the status	passed
+test/ui/secrets.test.tsx	secrets tab a failed save keeps the typed value and shows the error	passed
+test/ui/secrets.test.tsx	secrets tab clears the input after a successful save and never renders the value	passed
+test/ui/secrets.test.tsx	secrets tab lists slots with their status	passed
+test/ui/secrets.test.tsx	secrets tab shows "set (ends with xxxx)" for a long API key and only "set" for an 11-character one	passed
+test/ui/secrets.test.tsx	secrets tab shows a message when no tool needs secrets and when loading fails	passed
+test/ui/shell.test.tsx	shell a failed tool is marked in the sidebar, its page shows the error and the status bar reports it	passed
+test/ui/shell.test.tsx	shell a registered tool without a renderer page shows the placeholder	passed
+test/ui/shell.test.tsx	shell lists the cert tool and shows its page	passed
+test/ui/shell.test.tsx	shell navigates between a tool, Settings and Logs	passed
+test/ui/shell.test.tsx	shell shows "No tools" and opens Settings when no tool is registered	passed
+test/ui/shell.test.tsx	shell shows a visible error when the tool list cannot be loaded	passed
+test/ui/shell.test.tsx	shell the status bar shows only the latest core:status event	passed
+test/window-security.test.ts	preload channel whitelist shape accepts core and tool channels	passed
+test/window-security.test.ts	preload channel whitelist shape event channels may be core:<name> and tool:<id>:<action>	passed
+test/window-security.test.ts	preload channel whitelist shape fail() builds the error result shape	passed
+test/window-security.test.ts	preload channel whitelist shape rejects everything else (unknown prefix, missing parts, extra parts, non-strings)	passed
+test/window-security.test.ts	tray icon generates a valid PNG signature and IHDR size	passed
+test/window-security.test.ts	window security policy CSP allows only the app's own scripts and styles	passed
+test/window-security.test.ts	window security policy isAppUrl accepts the dev server origin and files under the built renderer, nothing else	passed
+test/window-security.test.ts	window security policy uses context isolation, no node integration, and the sandbox	passed

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- unverified, not a real response: hand-built; the HostName is relative to the zone (open item U1) -->
+<ApiResponse Status="OK" xmlns="http://api.namecheap.com/xml.response">
+  <Errors />
+  <CommandResponse Type="namecheap.ssl.reissue">
+    <SSLReissueResult ID="2000002" IsSuccess="true">
+      <DNSDCValidation ValueAvailable="true">
+        <DNS domain="*.example.com">
+          <HostName>_0f1e2d3c4b5a69788796a5b4c3d2e1f0</HostName>
+          <Target>0123456789abcdef.fictional-dcv.example.net</Target>
+        </DNS>
+      </DNSDCValidation>
+    </SSLReissueResult>
+  </CommandResponse>
+</ApiResponse>

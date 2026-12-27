@@ -1,0 +1,15 @@
+node_modules/
+out/
+dist/
+coverage/
+.DS_Store
+
+# Secrets and generated material (AGENTS.md "Preventing accidental commits")
+*.pem
+*.key
+*.csr
+*.p12
+.env*
+userData/
+certs/
+logs/

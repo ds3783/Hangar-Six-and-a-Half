@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hangar 6½ design</title><link rel="stylesheet" href="tokens.css"><style>body{margin:0;padding:24px;background:var(--bg);color:var(--text);font:14px/24px var(--font-sans)}a{color:var(--primary-text)}img{width:120px;border-radius:24px}</style></head><body>
+<img alt="" src="../app-icon.png">
+<h1>Hangar 6½ design</h1>
+<p>Drawn from docs/design-prompt.md and docs/deployment-targets-requirements.md. PNG versions are in the <code>png</code> folder of each group.</p>
+<h2>Set a password</h2>
+<h3>4.1 Set a password</h3>
+<ul>
+<li>Default: <a href="set-password/SetPassword.html">light</a> · <a href="set-password/SetPasswordDark.html">dark</a></li>
+<li>Password shown: <a href="set-password/SetPasswordShown.html">light</a> · <a href="set-password/SetPasswordShownDark.html">dark</a></li>
+<li>Wrong length: <a href="set-password/SetPasswordLength.html">light</a> · <a href="set-password/SetPasswordLengthDark.html">dark</a></li>
+<li>Not the same: <a href="set-password/SetPasswordMismatch.html">light</a> · <a href="set-password/SetPasswordMismatchDark.html">dark</a></li>
+<li>Secrets already stored: <a href="set-password/SetPasswordSecrets.html">light</a> · <a href="set-password/SetPasswordSecretsDark.html">dark</a></li>
+<li>Encrypting existing data: <a href="set-password/SetPasswordEncrypting.html">light</a> · <a href="set-password/SetPasswordEncryptingDark.html">dark</a></li>
+</ul>
+<h2>Locked</h2>
+<h3>4.2 Locked</h3>
+<ul>
+<li>Default: <a href="locked/Locked.html">light</a> · <a href="locked/LockedDark.html">dark</a></li>
+<li>Wrong password, field cleared: <a href="locked/LockedWrong.html">light</a> · <a href="locked/LockedWrongDark.html">dark</a></li>
+<li>Too many failed attempts: <a href="locked/LockedThrottled.html">light</a> · <a href="locked/LockedThrottledDark.html">dark</a></li>
+<li>Encrypting existing data: <a href="locked/LockedEncrypting.html">light</a> · <a href="locked/LockedEncryptingDark.html">dark</a></li>
+</ul>
+<h3>4.2 Locked: reset and damaged store</h3>
+<ul>
+<li>Reset panel, nothing typed: <a href="locked/LockedReset.html">light</a> · <a href="locked/LockedResetDark.html">dark</a></li>
+<li>Reset panel, RESET typed: <a href="locked/LockedResetReady.html">light</a> · <a href="locked/LockedResetReadyDark.html">dark</a></li>
+<li>Damaged store: <a href="locked/LockedDamaged.html">light</a> · <a href="locked/LockedDamagedDark.html">dark</a></li>
+</ul>
+<h2>Settings</h2>
+<h3>4.3 Settings</h3>
+<ul>
+<li>Default: <a href="settings/Security.html">light</a> · <a href="settings/SecurityDark.html">dark</a></li>
+<li>Errors inside the cards: <a href="settings/SecurityErrors.html">light</a> · <a href="settings/SecurityErrorsDark.html">dark</a></li>
+<li>Timeout saved: <a href="settings/SecurityTimeoutSaved.html">light</a> · <a href="settings/SecurityTimeoutSavedDark.html">dark</a></li>
+<li>Password changed: <a href="settings/SecurityChanged.html">light</a> · <a href="settings/SecurityChangedDark.html">dark</a></li>
+</ul>
+<h2>Logs</h2>
+<h3>4.4 Logs</h3>
+<ul>
+<li>Operation selected: <a href="logs/Logs.html">light</a> · <a href="logs/LogsDark.html">dark</a></li>
+<li>Nothing selected: <a href="logs/LogsNoSelection.html">light</a> · <a href="logs/LogsNoSelectionDark.html">dark</a></li>
+<li>No lines: <a href="logs/LogsNoLines.html">light</a> · <a href="logs/LogsNoLinesDark.html">dark</a></li>
+</ul>
+<h3>4.4 Logs: empty and error</h3>
+<ul>
+<li>Month without operations: <a href="logs/LogsEmptyMonth.html">light</a> · <a href="logs/LogsEmptyMonthDark.html">dark</a></li>
+<li>No logs at all: <a href="logs/LogsNone.html">light</a> · <a href="logs/LogsNoneDark.html">dark</a></li>
+<li>Cannot read the logs: <a href="logs/LogsError.html">light</a> · <a href="logs/LogsErrorDark.html">dark</a></li>
+</ul>
+<h2>Run</h2>
+<h3>4.5 Run: no run in progress</h3>
+<ul>
+<li>First use, no certificate: <a href="run/RunFirstUse.html">light</a> · <a href="run/RunFirstUseDark.html">dark</a></li>
+<li>CSR file too large: <a href="run/RunCsrError.html">light</a> · <a href="run/RunCsrErrorDark.html">dark</a></li>
+<li>Finished, certificate stored, not deployed yet: <a href="run/RunFinished.html">light</a> · <a href="run/RunFinishedDark.html">dark</a></li>
+<li>Last run abandoned, pending id: <a href="run/RunAbandoned.html">light</a> · <a href="run/RunAbandonedDark.html">dark</a></li>
+</ul>
+<h3>4.5 Run: in progress</h3>
+<ul>
+<li>Running, waiting for issuance: <a href="run/RunWaiting.html">light</a> · <a href="run/RunWaitingDark.html">dark</a></li>
+<li>Timeout: <a href="run/RunTimeout.html">light</a> · <a href="run/RunTimeoutDark.html">dark</a></li>
+<li>Reissue result not known: <a href="run/RunAmbiguous.html">light</a> · <a href="run/RunAmbiguousDark.html">dark</a></li>
+<li>Step failed, existing CNAME reused: <a href="run/RunFailedStep.html">light</a> · <a href="run/RunFailedStepDark.html">dark</a></li>
+</ul>
+<h3>4.5 Run: paused, abandon, cleanup</h3>
+<ul>
+<li>Paused, pending id, older certificate stored: <a href="run/RunPaused.html">light</a> · <a href="run/RunPausedDark.html">dark</a></li>
+<li>Abandon confirmation: <a href="run/RunAbandonAsk.html">light</a> · <a href="run/RunAbandonAskDark.html">dark</a></li>
+<li>Finished, notices, warning and cleanup error: <a href="run/RunCleanupFailed.html">light</a> · <a href="run/RunCleanupFailedDark.html">dark</a></li>
+</ul>
+<h3>Run: choose hosts after &quot;Deploy&quot; (new)</h3>
+<ul>
+<li>Opened: every host selected: <a href="run/RunDeploySelect.html">light</a> · <a href="run/RunDeploySelectDark.html">dark</a></li>
+<li>Some hosts selected, earlier results: <a href="run/RunDeploySelectSome.html">light</a> · <a href="run/RunDeploySelectSomeDark.html">dark</a></li>
+<li>No host selected: Deploy is disabled: <a href="run/RunDeploySelectNone.html">light</a> · <a href="run/RunDeploySelectNoneDark.html">dark</a></li>
+<li>Opened: hosts that are not ready cannot be selected: <a href="run/RunDeploySelectWarnings.html">light</a> · <a href="run/RunDeploySelectWarningsDark.html">dark</a></li>
+<li>No host is ready: <a href="run/RunDeploySelectNotReady.html">light</a> · <a href="run/RunDeploySelectNotReadyDark.html">dark</a></li>
+<li>Deployment refused: the dialog stays open: <a href="run/RunDeploySelectRefused.html">light</a> · <a href="run/RunDeploySelectRefusedDark.html">dark</a></li>
+</ul>
+<h3>4.5 Run: deployment</h3>
+<ul>
+<li>Deploying: <a href="run/RunDeploying.html">light</a> · <a href="run/RunDeployingDark.html">dark</a></li>
+<li>Deploy failed on one host: <a href="run/RunDeployFailed.html">light</a> · <a href="run/RunDeployFailedDark.html">dark</a></li>
+<li>Steps of two hosts opened: <a href="run/RunHostExpanded.html">light</a> · <a href="run/RunHostExpandedDark.html">dark</a></li>
+</ul>
+<h2>Configuration</h2>
+<h3>4.6 Configuration</h3>
+<ul>
+<li>Credentials stored: <a href="configuration/Config.html">light</a> · <a href="configuration/ConfigDark.html">dark</a></li>
+<li>Different command user, no credential stored, key typed: <a href="configuration/ConfigEmptyCredentials.html">light</a> · <a href="configuration/ConfigEmptyCredentialsDark.html">dark</a></li>
+<li>Saved: <a href="configuration/ConfigSaved.html">light</a> · <a href="configuration/ConfigSavedDark.html">dark</a></li>
+</ul>
+<h3>4.6 Configuration: errors and warnings</h3>
+<ul>
+<li>Saved with warnings: <a href="configuration/ConfigWarnings.html">light</a> · <a href="configuration/ConfigWarningsDark.html">dark</a></li>
+<li>Field error: the token could not be stored: <a href="configuration/ConfigError.html">light</a> · <a href="configuration/ConfigErrorDark.html">dark</a></li>
+<li>Stale configuration: <a href="configuration/ConfigStale.html">light</a> · <a href="configuration/ConfigStaleDark.html">dark</a></li>
+</ul>
+<h2>Deployment targets (new)</h2>
+<h3>5. Host list</h3>
+<ul>
+<li>Every deployment state: <a href="deployment-targets/Main.html">light</a> · <a href="deployment-targets/MainDark.html">dark</a></li>
+<li>No hosts yet: <a href="deployment-targets/Empty.html">light</a> · <a href="deployment-targets/EmptyDark.html">dark</a></li>
+<li>Read failure: <a href="deployment-targets/ReadFailure.html">light</a> · <a href="deployment-targets/ReadFailureDark.html">dark</a></li>
+<li>Loading: <a href="deployment-targets/Loading.html">light</a> · <a href="deployment-targets/LoadingDark.html">dark</a></li>
+</ul>
+<h3>5. Add and edit a host (sub-page)</h3>
+<ul>
+<li>Edit host in the window: the page scrolls, Cancel and Save host stay: <a href="deployment-targets/EditHost.html">light</a> · <a href="deployment-targets/EditHostDark.html">dark</a></li>
+<li>Edit host: full length, all four services: <a href="deployment-targets/EditHostFull.html">light</a> · <a href="deployment-targets/EditHostFullDark.html">dark</a></li>
+<li>Add host: field errors, deployment off: <a href="deployment-targets/AddHost.html">light</a> · <a href="deployment-targets/AddHostDark.html">dark</a></li>
+<li>Edit host: saved with warnings, password stored: <a href="deployment-targets/Warnings.html">light</a> · <a href="deployment-targets/WarningsDark.html">dark</a></li>
+</ul>
+<h3>5. Command confirmation (popup)</h3>
+<ul>
+<li>Needs confirmation: <a href="deployment-targets/Confirm.html">light</a> · <a href="deployment-targets/ConfirmDark.html">dark</a></li>
+<li>Already confirmed: <a href="deployment-targets/Confirmed.html">light</a> · <a href="deployment-targets/ConfirmedDark.html">dark</a></li>
+</ul>
+<h3>Dialogs kept: remove a host</h3>
+<ul>
+<li>Remove: <a href="deployment-targets/Remove.html">light</a> · <a href="deployment-targets/RemoveDark.html">dark</a></li>
+<li>Refused: <a href="deployment-targets/RemoveRefused.html">light</a> · <a href="deployment-targets/RemoveRefusedDark.html">dark</a></li>
+</ul>
+<h3>Dialogs kept: host key</h3>
+<ul>
+<li>Contacting the host: <a href="deployment-targets/HostKeyProbing.html">light</a> · <a href="deployment-targets/HostKeyProbingDark.html">dark</a></li>
+<li>First time: <a href="deployment-targets/HostKeyFirst.html">light</a> · <a href="deployment-targets/HostKeyFirstDark.html">dark</a></li>
+<li>Changed: <a href="deployment-targets/HostKeyChanged.html">light</a> · <a href="deployment-targets/HostKeyChangedDark.html">dark</a></li>
+<li>Could not be read: <a href="deployment-targets/HostKeyFailed.html">light</a> · <a href="deployment-targets/HostKeyFailedDark.html">dark</a></li>
+<li>Confirmed: status bar: <a href="deployment-targets/HostKeyConfirmed.html">light</a> · <a href="deployment-targets/HostKeyConfirmedDark.html">dark</a></li>
+</ul>
+<h2>Deployment targets (today)</h2>
+<h3>4.7 Deployment targets as implemented today: replaced by the new design</h3>
+<ul>
+<li>Hosts, targets and commands on one page: <a href="deployment-targets-today/TodayTargets.html">light</a> · <a href="deployment-targets-today/TodayTargetsDark.html">dark</a></li>
+<li>No hosts yet: <a href="deployment-targets-today/TodayEmpty.html">light</a> · <a href="deployment-targets-today/TodayEmptyDark.html">dark</a></li>
+<li>Edit form on the page: <a href="deployment-targets-today/TodayForm.html">light</a> · <a href="deployment-targets-today/TodayFormDark.html">dark</a></li>
+</ul>
+<h2>Components</h2>
+<h3>Component sheet: new and changed</h3>
+<ul>
+<li>Password field and credential field: <a href="components/SheetFields.html">light</a> · <a href="components/SheetFieldsDark.html">dark</a></li>
+<li>Stored certificate card: <a href="components/SheetCertificate.html">light</a> · <a href="components/SheetCertificateDark.html">dark</a></li>
+<li>Step list, deployment state and status bar: <a href="components/SheetStatus.html">light</a> · <a href="components/SheetStatusDark.html">dark</a></li>
+</ul>
+</body></html>

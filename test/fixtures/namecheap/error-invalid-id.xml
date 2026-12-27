@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- unverified, not a real response: hand-built; error number 2011294 is documented as "invalid CertificateID" -->
+<ApiResponse Status="ERROR" xmlns="http://api.namecheap.com/xml.response">
+  <Errors>
+    <Error Number="2011294">Invalid CertificateID</Error>
+  </Errors>
+  <CommandResponse Type="namecheap.ssl.reissue" />
+</ApiResponse>
