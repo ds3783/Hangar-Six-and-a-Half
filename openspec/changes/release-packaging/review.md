@@ -111,3 +111,7 @@ Beyond the task: electron-builder downloads a `7zz` that opens both the Windows 
 - Architect: implementation review passed (2026-12-28)
 - QA: passed with remaining items (2026-12-28): task 2.4; not run on Windows or Linux; not built from a real git checkout; arm64 app fails `codesign --verify` (signing is out of scope); the dummy `.node` scenario rests on the developer record
 - PM: ready for the owner check (task 2.4)
+
+## Owner test (task 2.4, 2026-12-28)
+
+Passed (owner answer on the item).
